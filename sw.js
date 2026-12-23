@@ -1,5 +1,5 @@
-const CACHE_NAME = 'omniit-atlas-v2';
-const ASSETS = [
+const CACHE_NAME = 'omniit-professor-v1';
+const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -8,7 +8,18 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of CORE_ASSETS) {
+        try {
+          const res = await fetch(asset, { cache: 'no-store' });
+          if (res.ok) {
+            await cache.put(asset, res.clone());
+          }
+        } catch (_) {
+          // Skip missing or empty asset so install never fails
+        }
+      }
+    })
   );
   self.skipWaiting();
 });
@@ -16,7 +27,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
@@ -24,6 +39,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   const isHtmlRequest =
     event.request.mode === 'navigate' ||
@@ -33,8 +51,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          if (res.ok && event.request.url.startsWith(self.location.origin)) {
+          if (res.ok) {
+            const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
           return res;
@@ -49,13 +67,18 @@ self.addEventListener('fetch', (event) => {
       if (cached) return cached;
       return fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          if (res.ok && event.request.url.startsWith(self.location.origin)) {
+          if (res.ok) {
+            const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => {
+          if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.mp4')) {
+            return new Response('', { status: 404, statusText: 'Not Found' });
+          }
+          return caches.match('./index.html');
+        });
     })
   );
 });
