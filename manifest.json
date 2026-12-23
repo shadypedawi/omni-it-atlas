@@ -1,22 +1,28 @@
 {
-  "name": "OmniIT Atlas — 100 Courses to Professor",
+  "name": "OmniIT Atlas — Professor IT Studio",
   "short_name": "OmniIT Atlas",
-  "start_url": "./",
+  "description": "Real-world IT incident playbooks, CLI labs, quizzes, Skill Tree, and offline AI canvas.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
+  "lang": "ku-badini",
+  "dir": "rtl",
   "background_color": "#040812",
   "theme_color": "#0b1426",
-  "description": "Multilingual 100-course IT, hardware, CS, full-stack & AI studio.",
+  "categories": ["education", "productivity", "utilities"],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./bg-it.jpg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./bg-it.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
