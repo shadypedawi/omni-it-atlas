@@ -154,7 +154,7 @@
 
         <div class="video-box">
           <canvas id="aiCanvas"></canvas>
-          <video id="aiVideo" controls playsinline style="display:none"></video>
+          <video id="aiVideo" controls playsinline preload="metadata" style="display:none"></video>
           <div class="caption-bar" id="captionBar"></div>
         </div>
 
@@ -231,16 +231,16 @@
       })();
 
       const LANGS = {
-        'ku-badini': { dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی بادینی', title: 'OmniIT Atlas — ١٠٠ کۆرس هەتا پڕۆفیسۆری', sub: '١٠٠ وانە و کۆرسێن درێژ ب ڤیدیۆیا AI، دەنگ، نڤیسین، و ڤەکرنا ئامیران', search: 'ل کۆرسی ١ هەتا ١٠٠ بگەڕێ...', allTracks: 'هەمی بەش (١٠)', playAll: '▶ ڤیدیۆیا AI یا کۆرسی', stop: '■ ڕاوەستان', prev: '⏮ پێشتر', next: '⏭ پاشتر', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'شیکارییا درێژ', doTitle: 'چ بکە', dontTitle: 'چ نەکە', markDone: '✓ تەمامکر', isDone: '✓ تەمام بوو', scenePrefix: 'دیمەن', ready: 'ئامادەیە.', playing: 'ڤیدیۆ و دەنگێ AI کار دکەن...' },
-        'ku-sorani': { dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی سۆرانی', title: 'OmniIT Atlas — ١٠٠ کۆرس تا پڕۆفیسۆر', sub: '١٠٠ وانە و کۆرسی درێژ بە ڤیدیۆی AI، دەنگ، نووسین، و چاکسازی', search: 'گەڕان لە کۆرسی ١ تا ١٠٠...', allTracks: 'هەموو بەشەکان (١٠)', playAll: '▶ ڤیدیۆی AI کۆرس', stop: '■ وەستان', prev: '⏮ پێشوو', next: '⏭ دواتر', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'شیکاری درێژ', doTitle: 'بیکە', dontTitle: 'مەیکە', markDone: '✓ تەواوکردن', isDone: '✓ تەواو بوو', scenePrefix: 'دیمەن', ready: 'ئامادەیە.', playing: 'کار دەکات...' },
-        en: { dir: 'ltr', speech: 'en-US', name: 'English', title: 'OmniIT Atlas — 100 Courses to Professor', sub: '100 long-form IT, hardware, CS, software & AI courses with AI video & voice', search: 'Search courses 1–100...', allTracks: 'All Tracks (10)', playAll: '▶ Play Full AI Course', stop: '■ Stop', prev: '⏮ Prev', next: '⏭ Next', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Deep Breakdown', doTitle: 'Do', dontTitle: 'Don’t', markDone: '✓ Complete', isDone: '✓ Completed', scenePrefix: 'Scene', ready: 'Ready.', playing: 'Playing...' },
-        ar: { dir: 'rtl', speech: 'ar-SA', name: 'العربية', title: 'OmniIT Atlas — ١٠٠ كورس إلى البروفيسور', sub: '١٠٠ كورس تفصيلي في IT والهاردوير والبرمجة والذكاء الاصطناعي', search: 'ابحث من ١ إلى ١٠٠...', allTracks: 'كل المسارات (١٠)', playAll: '▶ تشغيل فيديو AI', stop: '■ إيقاف', prev: '⏮ السابق', next: '⏭ التالي', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'شرح تفصيلي', doTitle: 'افعل', dontTitle: 'لا تفعل', markDone: '✓ إكمال', isDone: '✓ مكتمل', scenePrefix: 'مشهد', ready: 'جاهز.', playing: 'جاري التشغيل...' },
-        tr: { dir: 'ltr', speech: 'tr-TR', name: 'Türkçe', title: 'OmniIT Atlas — Profesörlüğe 100 Kurs', sub: '100 kapsamlı IT, donanım, yazılım ve AI kursu', search: '1–100 arası ara...', allTracks: 'Tüm Alanlar', playAll: '▶ Başlat', stop: '■ Durdur', prev: '⏮ Önceki', next: '⏭ Sonraki', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Detaylı Anlatım', doTitle: 'Yap', dontTitle: 'Yapma', markDone: '✓ Tamamla', isDone: '✓ Tamamlandı', scenePrefix: 'Sahne', ready: 'Hazır.', playing: 'Oynatılıyor...' },
-        fa: { dir: 'rtl', speech: 'fa-IR', name: 'فارسی', title: 'OmniIT Atlas — ۱۰۰ دوره تا پروفسور', sub: '۱۰۰ دوره کامل IT، سخت‌افزار، برنامه‌نویسی و هوش مصنوعی', search: 'جستجو ۱ تا ۱۰۰...', allTracks: 'همه حوزه‌ها', playAll: '▶ پخش', stop: '■ توقف', prev: '⏮ قبلی', next: '⏭ بعدی', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'توضیح جامع', doTitle: 'انجام بده', dontTitle: 'انجام نده', markDone: '✓ تکمیل', isDone: '✓ تکمیل شد', scenePrefix: 'صحنه', ready: 'آماده.', playing: 'در حال پخش...' },
-        fr: { dir: 'ltr', speech: 'fr-FR', name: 'Français', title: 'OmniIT Atlas — 100 Cours vers Professeur', sub: '100 cours complets IT, matériel, logiciel et IA', search: 'Rechercher 1–100...', allTracks: 'Toutes filières', playAll: '▶ Lancer', stop: '■ Stop', prev: '⏮ Préc.', next: '⏭ Suiv.', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Analyse', doTitle: 'À faire', dontTitle: 'À éviter', markDone: '✓ Valider', isDone: '✓ Validé', scenePrefix: 'Scène', ready: 'Prêt.', playing: 'Lecture...' },
-        de: { dir: 'ltr', speech: 'de-DE', name: 'Deutsch', title: 'OmniIT Atlas — 100 Kurse zum Professor', sub: '100 Kurse in IT, Hardware, Software & KI', search: '1–100 suchen...', allTracks: 'Alle Bereiche', playAll: '▶ Start', stop: '■ Stopp', prev: '⏮ Zurück', next: '⏭ Weiter', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Details', doTitle: 'Machen', dontTitle: 'Vermeiden', markDone: '✓ Abschließen', isDone: '✓ Erledigt', scenePrefix: 'Szene', ready: 'Bereit.', playing: 'Läuft...' },
-        es: { dir: 'ltr', speech: 'es-ES', name: 'Español', title: 'OmniIT Atlas — 100 Cursos a Profesor', sub: '100 cursos completos de IT, hardware, software e IA', search: 'Buscar 1–100...', allTracks: 'Todas las áreas', playAll: '▶ Reproducir', stop: '■ Detener', prev: '⏮ Ant.', next: '⏭ Sig.', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Detalle', doTitle: 'Hacer', dontTitle: 'Evitar', markDone: '✓ Completar', isDone: '✓ Listo', scenePrefix: 'Escena', ready: 'Listo.', playing: 'Reproduciendo...' },
-        ja: { dir: 'ltr', speech: 'ja-JP', name: '日本語', title: 'OmniIT Atlas — 教授への100講座', sub: 'IT・ハードウェア・開発・AIの100講座', search: '1〜100を検索...', allTracks: '全分野', playAll: '▶ 再生', stop: '■ 停止', prev: '⏮ 前へ', next: '⏭ 次へ', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: '解説', doTitle: '推奨', dontTitle: '禁止', markDone: '✓ 完了', isDone: '✓ 完了', scenePrefix: 'シーン', ready: '準備完了', playing: '再生中...' }
+        'ku-badini': { dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی بادینی', title: 'OmniIT Atlas — ١٠٠ کۆرس هەتا پڕۆفیسۆری', sub: '١٠٠ وانە و کۆرسێن درێژ ب ڤیدیۆیا AI، دەنگ، نڤیسین، و ڤەکرنا ئامیران', search: 'ل کۆرسی ١ هەتا ١٠٠ بگەڕێ...', allTracks: 'هەمی بەش (١٠)', playAll: '▶ ڤیدیۆیا AI یا کۆرسی', stop: '■ ڕاوەستان', prev: '⏮ پێشتر', next: '⏭ پاشتر', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'شیکارییا درێژ', doTitle: 'چ بکە', dontTitle: 'چ نەکە', markDone: '✓ تەمامکر', isDone: '✓ تەمام بوو', scenePrefix: 'دیمەن', ready: 'ئامادەیە.', playing: 'ڤیدیۆ و دەنگێ AI کار دکەن...', mp4Fallback: 'فایلێ MP4 نەهاتە دیتن — خۆکار زڤڕی سەر Canvasـێ AI.' },
+        'ku-sorani': { dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی سۆرانی', title: 'OmniIT Atlas — ١٠٠ کۆرس تا پڕۆفیسۆر', sub: '١٠٠ وانە و کۆرسی درێژ بە ڤیدیۆی AI، دەنگ، نووسین، و چاکسازی', search: 'گەڕان لە کۆرسی ١ تا ١٠٠...', allTracks: 'هەموو بەشەکان (١٠)', playAll: '▶ ڤیدیۆی AI کۆرس', stop: '■ وەستان', prev: '⏮ پێشوو', next: '⏭ دواتر', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'شیکاری درێژ', doTitle: 'بیکە', dontTitle: 'مەیکە', markDone: '✓ تەواوکردن', isDone: '✓ تەواو بوو', scenePrefix: 'دیمەن', ready: 'ئامادەیە.', playing: 'کار دەکات...', mp4Fallback: 'MP4 نەدۆزرایەوە — گەڕایەوە سەر Canvasـی AI.' },
+        en: { dir: 'ltr', speech: 'en-US', name: 'English', title: 'OmniIT Atlas — 100 Courses to Professor', sub: '100 long-form IT, hardware, CS, software & AI courses with AI video & voice', search: 'Search courses 1–100...', allTracks: 'All Tracks (10)', playAll: '▶ Play Full AI Course', stop: '■ Stop', prev: '⏮ Prev', next: '⏭ Next', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Deep Breakdown', doTitle: 'Do', dontTitle: 'Don’t', markDone: '✓ Complete', isDone: '✓ Completed', scenePrefix: 'Scene', ready: 'Ready.', playing: 'Playing...', mp4Fallback: 'MP4 not found — switched back to AI Canvas.' },
+        ar: { dir: 'rtl', speech: 'ar-SA', name: 'العربية', title: 'OmniIT Atlas — ١٠٠ كورس إلى البروفيسور', sub: '١٠٠ كورس تفصيلي في IT والهاردوير والبرمجة والذكاء الاصطناعي', search: 'ابحث من ١ إلى ١٠٠...', allTracks: 'كل المسارات (١٠)', playAll: '▶ تشغيل فيديو AI', stop: '■ إيقاف', prev: '⏮ السابق', next: '⏭ التالي', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'شرح تفصيلي', doTitle: 'افعل', dontTitle: 'لا تفعل', markDone: '✓ إكمال', isDone: '✓ مكتمل', scenePrefix: 'مشهد', ready: 'جاهز.', playing: 'جاري التشغيل...', mp4Fallback: 'لم يُعثر على MP4 — تم الرجوع إلى AI Canvas.' },
+        tr: { dir: 'ltr', speech: 'tr-TR', name: 'Türkçe', title: 'OmniIT Atlas — Profesörlüğe 100 Kurs', sub: '100 kapsamlı IT, donanım, yazılım ve AI kursu', search: '1–100 arası ara...', allTracks: 'Tüm Alanlar', playAll: '▶ Başlat', stop: '■ Durdur', prev: '⏮ Önceki', next: '⏭ Sonraki', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Detaylı Anlatım', doTitle: 'Yap', dontTitle: 'Yapma', markDone: '✓ Tamamla', isDone: '✓ Tamamlandı', scenePrefix: 'Sahne', ready: 'Hazır.', playing: 'Oynatılıyor...', mp4Fallback: 'MP4 bulunamadı — AI Canvas’a dönüldü.' },
+        fa: { dir: 'rtl', speech: 'fa-IR', name: 'فارسی', title: 'OmniIT Atlas — ۱۰۰ دوره تا پروفسور', sub: '۱۰۰ دوره کامل IT، سخت‌افزار، برنامه‌نویسی و هوش مصنوعی', search: 'جستجو ۱ تا ۱۰۰...', allTracks: 'همه حوزه‌ها', playAll: '▶ پخش', stop: '■ توقف', prev: '⏮ قبلی', next: '⏭ بعدی', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'توضیح جامع', doTitle: 'انجام بده', dontTitle: 'انجام نده', markDone: '✓ تکمیل', isDone: '✓ تکمیل شد', scenePrefix: 'صحنه', ready: 'آماده.', playing: 'در حال پخش...', mp4Fallback: 'MP4 یافت نشد — به AI Canvas بازگشت.' },
+        fr: { dir: 'ltr', speech: 'fr-FR', name: 'Français', title: 'OmniIT Atlas — 100 Cours vers Professeur', sub: '100 cours complets IT, matériel, logiciel et IA', search: 'Rechercher 1–100...', allTracks: 'Toutes filières', playAll: '▶ Lancer', stop: '■ Stop', prev: '⏮ Préc.', next: '⏭ Suiv.', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Analyse', doTitle: 'À faire', dontTitle: 'À éviter', markDone: '✓ Valider', isDone: '✓ Validé', scenePrefix: 'Scène', ready: 'Prêt.', playing: 'Lecture...', mp4Fallback: 'MP4 introuvable — retour sur AI Canvas.' },
+        de: { dir: 'ltr', speech: 'de-DE', name: 'Deutsch', title: 'OmniIT Atlas — 100 Kurse zum Professor', sub: '100 Kurse in IT, Hardware, Software & KI', search: '1–100 suchen...', allTracks: 'Alle Bereiche', playAll: '▶ Start', stop: '■ Stopp', prev: '⏮ Zurück', next: '⏭ Weiter', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Details', doTitle: 'Machen', dontTitle: 'Vermeiden', markDone: '✓ Abschließen', isDone: '✓ Erledigt', scenePrefix: 'Szene', ready: 'Bereit.', playing: 'Läuft...', mp4Fallback: 'MP4 nicht gefunden — zurück zu AI Canvas.' },
+        es: { dir: 'ltr', speech: 'es-ES', name: 'Español', title: 'OmniIT Atlas — 100 Cursos a Profesor', sub: '100 cursos completos de IT, hardware, software e IA', search: 'Buscar 1–100...', allTracks: 'Todas las áreas', playAll: '▶ Reproducir', stop: '■ Detener', prev: '⏮ Ant.', next: '⏭ Sig.', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: 'Detalle', doTitle: 'Hacer', dontTitle: 'Evitar', markDone: '✓ Completar', isDone: '✓ Listo', scenePrefix: 'Escena', ready: 'Listo.', playing: 'Reproduciendo...', mp4Fallback: 'MP4 no encontrado — volvió a AI Canvas.' },
+        ja: { dir: 'ltr', speech: 'ja-JP', name: '日本語', title: 'OmniIT Atlas — 教授への100講座', sub: 'IT・ハードウェア・開発・AIの100講座', search: '1〜100を検索...', allTracks: '全分野', playAll: '▶ 再生', stop: '■ 停止', prev: '⏮ 前へ', next: '⏭ 次へ', record: '⏺ WebM', mp4Mode: '🎬 MP4', notes: '解説', doTitle: '推奨', dontTitle: '禁止', markDone: '✓ 完了', isDone: '✓ 完了', scenePrefix: 'シーン', ready: '準備完了', playing: '再生中...', mp4Fallback: 'MP4が見つかりません — AI Canvasに戻りました。' }
       };
 
       const TRACKS = [
@@ -446,7 +446,7 @@
         $('btnPrev').textContent = L.prev;
         $('btnNext').textContent = L.next;
         $('btnRecord').textContent = recorder && recorder.state === 'recording' ? '⏹ WebM' : L.record;
-        $('btnMp4Mode').textContent = L.mp4Mode;
+        $('btnMp4Mode').textContent = mp4Mode ? '🎬 AI Canvas' : L.mp4Mode;
         $('hNotes').textContent = L.notes;
         $('hDo').textContent = L.doTitle;
         $('hDont').textContent = L.dontTitle;
@@ -486,10 +486,23 @@
 
         const vid = $('aiVideo'), cvs = $('aiCanvas');
         if (mp4Mode) {
-          cvs.style.display = 'none'; vid.style.display = 'block';
+          cvs.style.display = 'none';
+          vid.style.display = 'block';
+          vid.onerror = () => {
+            mp4Mode = false;
+            vid.pause();
+            vid.style.display = 'none';
+            cvs.style.display = 'block';
+            $('btnMp4Mode').textContent = L.mp4Mode;
+            startCanvas(activeCourse);
+            $('statusLine').textContent = L.mp4Fallback;
+          };
           vid.src = `ai-media/${lang}/${activeCourse.id}.mp4`;
         } else {
-          vid.style.display = 'none'; cvs.style.display = 'block';
+          vid.onerror = null;
+          vid.pause();
+          vid.style.display = 'none';
+          cvs.style.display = 'block';
           startCanvas(activeCourse);
         }
 
@@ -497,7 +510,9 @@
         const sc = activeCourse.scenes[sceneIdx];
         $('captionBar').textContent = `${L.scenePrefix} ${sceneIdx + 1}/${activeCourse.scenes.length}: ${pick(sc.text)}`;
         $('timelineFill').style.width = `${((sceneIdx + 1) / activeCourse.scenes.length) * 100}%`;
-        $('statusLine').textContent = playing ? L.playing : L.ready;
+        if (!($('statusLine').textContent === L.mp4Fallback && mp4Mode === false)) {
+          $('statusLine').textContent = playing ? L.playing : L.ready;
+        }
       }
 
       $('langSelect').addEventListener('change', (e) => { stopAll(); lang = e.target.value; renderTrackSelect(); render(); });
