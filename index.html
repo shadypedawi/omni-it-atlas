@@ -9,8 +9,8 @@
   <style>
     :root {
       --bg: #040812;
-      --panel: rgba(11, 20, 38, 0.92);
-      --panel-2: rgba(18, 33, 61, 0.9);
+      --panel: rgba(11, 20, 38, 0.88);
+      --panel-2: rgba(18, 33, 61, 0.88);
       --border: rgba(125, 196, 255, 0.24);
       --text: #eef5ff;
       --muted: #9eb4cf;
@@ -22,7 +22,10 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        linear-gradient(180deg, rgba(4, 8, 18, 0.72), rgba(4, 8, 18, 0.88)),
+        url("./bg-it.jpg") center / cover fixed no-repeat;
+      background-color: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
@@ -34,7 +37,7 @@
       word-spacing: 1px;
     }
     #itBgCanvas {
-      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.75;
     }
     .wrap { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 16px 14px 64px; }
     body.focus-mode .sidebar, body.focus-mode .extra-panels { display: none; }
@@ -43,7 +46,7 @@
     header {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
       padding: 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     h1 { margin: 0; font-size: 22px; font-weight: 800; }
     .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
@@ -64,7 +67,7 @@
     .sidebar {
       padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 8px; max-height: 82dvh; overflow: auto;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .prog-box {
       padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04);
@@ -81,7 +84,7 @@
 
     .studio {
       padding: 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .video-box {
       position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
@@ -236,7 +239,7 @@
     (() => {
       'use strict';
 
-      // Animated IT Circuit / Node Background
+      // Animated IT Circuit / Node Background layered above ./bg-it.jpg
       (() => {
         const c = document.getElementById('itBgCanvas');
         const ctx = c.getContext('2d');
@@ -248,9 +251,7 @@
         const draw = () => {
           const w = (c.width = window.innerWidth || 1200);
           const h = (c.height = window.innerHeight || 800);
-          const g = ctx.createRadialGradient(w * 0.5, h * 0.12, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
-          g.addColorStop(0, '#0f2547'); g.addColorStop(0.55, '#071122'); g.addColorStop(1, '#040812');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.clearRect(0, 0, w, h);
 
           ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
           for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
