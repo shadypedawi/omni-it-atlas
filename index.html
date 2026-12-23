@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OmniIT Atlas — 100 Courses Ultimate AI Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1426" />
   <style>
     :root {
       --bg: #040812;
@@ -402,6 +404,7 @@
       let recorder = null;
       let chunks = [];
       let voices = [];
+      let fallbackAudio = null;
 
       const $ = (id) => document.getElementById(id);
       const pick = (obj) => obj[lang] || obj['ku-badini'] || obj.en || Object.values(obj)[0];
@@ -421,6 +424,7 @@
       function stopAll() {
         playing = false;
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
         $('aiVideo').pause();
         $('statusLine').textContent = LANGS[lang].ready;
       }
@@ -441,6 +445,38 @@
         });
       }
 
+      function finishScene(course, idx, autoAdvance, pauseMs) {
+        if (!playing || !autoAdvance) return;
+        setTimeout(() => {
+          if (!playing) return;
+          if (idx + 1 < course.scenes.length) {
+            sceneIdx = idx + 1;
+            speakScene(course, sceneIdx, true);
+          } else {
+            playing = false;
+            done.add(course.id);
+            saveDone();
+            render();
+          }
+        }, pauseMs);
+      }
+
+      function playAudioFallback(currentLang, currentCourseId, idx, onDone) {
+        if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
+        const audio = new Audio(`ai-audio/${currentLang}/${currentCourseId}-s${idx + 1}.mp3`);
+        fallbackAudio = audio;
+        let settled = false;
+        const doneOnce = () => {
+          if (settled) return;
+          settled = true;
+          if (fallbackAudio === audio) fallbackAudio = null;
+          onDone();
+        };
+        audio.onended = doneOnce;
+        audio.onerror = doneOnce;
+        audio.play().catch(doneOnce);
+      }
+
       function speakScene(course, idx, autoAdvance) {
         const L = LANGS[lang];
         const sc = course.scenes[idx];
@@ -449,29 +485,22 @@
         $('timelineFill').style.width = `${((idx + 1) / course.scenes.length) * 100}%`;
         renderChips(course);
 
-        if (!('speechSynthesis' in window)) return;
+        if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
+        const pauseMs = Number($('pauseSelect').value || 250);
+
+        if (!('speechSynthesis' in window) || voices.length === 0) {
+          playAudioFallback(lang, course.id, idx, () => finishScene(course, idx, autoAdvance, pauseMs));
+          return;
+        }
+
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = L.speech;
         u.rate = Number($('rateSelect').value || 1);
         const vIdx = $('voiceSelect').value;
         if (vIdx !== '' && voices[Number(vIdx)]) u.voice = voices[Number(vIdx)];
-        const pauseMs = Number($('pauseSelect').value || 250);
-        u.onend = () => {
-          if (!playing || !autoAdvance) return;
-          setTimeout(() => {
-            if (!playing) return;
-            if (sceneIdx + 1 < course.scenes.length) {
-              sceneIdx++;
-              speakScene(course, sceneIdx, true);
-            } else {
-              playing = false;
-              done.add(course.id);
-              saveDone();
-              render();
-            }
-          }, pauseMs);
-        };
+        u.onerror = () => playAudioFallback(lang, course.id, idx, () => finishScene(course, idx, autoAdvance, pauseMs));
+        u.onend = () => finishScene(course, idx, autoAdvance, pauseMs);
         window.speechSynthesis.speak(u);
       }
 
@@ -486,7 +515,6 @@
           const h = (canvas.height = canvas.clientHeight || 330);
           ctx.fillStyle = '#050c1a'; ctx.fillRect(0, 0, w, h);
 
-          // Template per course kind: hw (layers), net (packets), cs/prof (pipeline nodes)
           if (course.kind === 'hw') {
             for (let l = 0; l < 4; l++) {
               const y = 78 + l * 42 + Math.sin(t + l) * 3;
@@ -701,6 +729,12 @@
         };
         recorder.start(); render();
       });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
 
       renderTrackSelect();
       render();
