@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OmniIT Atlas — 100 Courses Ultimate AI Studio</title>
+  <title>OmniIT Atlas — Professor IT Studio</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b1426" />
   <style>
@@ -127,7 +127,7 @@
     .quiz-opt.wrong { border-color: var(--warn); background: rgba(251, 113, 133, 0.18); }
 
     .skill-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin-top: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 10px;
     }
     .node-btn {
       padding: 10px 6px; border-radius: 12px; font-size: 12px; font-weight: 800; text-align: center;
@@ -161,15 +161,7 @@
       <div class="controls">
         <select id="langSelect" aria-label="Language">
           <option value="ku-badini">کوردی بادینی</option>
-          <option value="ku-sorani">کوردی سۆرانی</option>
           <option value="en">English</option>
-          <option value="ar">العربية</option>
-          <option value="tr">Türkçe</option>
-          <option value="fa">فارسی</option>
-          <option value="fr">Français</option>
-          <option value="de">Deutsch</option>
-          <option value="es">Español</option>
-          <option value="ja">日本語</option>
         </select>
         <select id="trackSelect" aria-label="Track"></select>
         <select id="voiceSelect" aria-label="Voice"></select>
@@ -239,7 +231,6 @@
     (() => {
       'use strict';
 
-      // Animated IT Circuit / Node Background layered above ./bg-it.jpg
       (() => {
         const c = document.getElementById('itBgCanvas');
         const ctx = c.getContext('2d');
@@ -278,119 +269,190 @@
       })();
 
       const LANGS = {
-        'ku-badini': { dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی بادینی', title: 'OmniIT Atlas — ١٠٠ کۆرسێن تەمام (AI)', sub: 'شیکارییا درێژ، فەرمانێن کۆپی، تاقیکرن، Skill Tree، و ڤیدیۆیا AI', search: 'ل کۆرسی ١ هەتا ١٠٠ بگەڕێ...', allTracks: 'هەمی بەش (١٠)', playAll: '▶ ڤیدیۆیا AI یا کۆرسی', stop: '■ ڕاوەستان', prev: '⏮ پێشتر', next: '⏭ پاشتر', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ تەمامکر', isDone: '✓ تەمام بوو', focus: 'سینەما', print: 'چاپ / PDF', scenePrefix: 'دیمەن', doTitle: 'چ بکە', dontTitle: 'چ نەکە', ready: 'ئامادەیە.', playing: 'ڤیدیۆ و دەنگێ AI کار دکەن...', mp4Playing: 'ڤیدیۆیا MP4 کار دکەت...', mp4Fallback: 'MP4 نەهاتە دیتن — زڤڕی سەر Canvasـێ AI.', copy: 'کۆپی بکە', copied: '✓ هاتە کۆپیکرن', hours: 'دەمژمێرێن خاندنێ', career: 'پیشەیا پەیوەندیدار', quizOk: '✓ وەڵاما ڕاست', quizBad: '✕ جارەکا دی هەول بدە', shareTitle: 'باوەڕنامە / کارتا پێشڤەچوونێ', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'شیکارییا درێژ', cli: 'فەرمان و Lab', quiz: 'تاقیکرن', tree: 'Skill Tree', share: 'کارت و پیشە' } },
-        'ku-sorani': { dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی سۆرانی', title: 'OmniIT Atlas — ١٠٠ کۆرسی تەواو (AI)', sub: 'شیکاری درێژ، کۆدی کۆپی، تاقیکردنەوە، Skill Tree، و ڤیدیۆی AI', search: 'گەڕان لە ١ تا ١٠٠...', allTracks: 'هەموو بەشەکان', playAll: '▶ ڤیدیۆی AI کۆرس', stop: '■ وەستان', prev: '⏮ پێشوو', next: '⏭ دواتر', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ تەواوکردن', isDone: '✓ تەواو بوو', focus: 'سینەما', print: 'چاپ / PDF', scenePrefix: 'دیمەن', doTitle: 'بیکە', dontTitle: 'مەیکە', ready: 'ئامادەیە.', playing: 'کار دەکات...', mp4Playing: 'ڤیدیۆی MP4 کار دەکات...', mp4Fallback: 'MP4 نەدۆزرایەوە — گەڕایەوە سەر Canvas.', copy: 'کۆپی', copied: '✓ کۆپی کرا', hours: 'کاتژمێری خوێندن', career: 'پیشەی پەیوەندیدار', quizOk: '✓ وەڵامی ڕاست', quizBad: '✕ دووبارە هەوڵ بدە', shareTitle: 'کارتی پێشکەوتن', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'شیکاری درێژ', cli: 'فەرمان و Lab', quiz: 'تاقیکردنەوە', tree: 'Skill Tree', share: 'کارت و پیشە' } },
-        en: { dir: 'ltr', speech: 'en-US', name: 'English', title: 'OmniIT Atlas — 100 Courses AI Studio', sub: 'Full breakdowns, copyable CLI labs, quizzes, Skill Tree & AI video', search: 'Search 1–100...', allTracks: 'All Tracks', playAll: '▶ Play AI Course', stop: '■ Stop', prev: '⏮ Prev', next: '⏭ Next', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ Complete', isDone: '✓ Completed', focus: 'Focus', print: 'Print / PDF', scenePrefix: 'Scene', doTitle: 'Do', dontTitle: 'Don’t', ready: 'Ready.', playing: 'Playing...', mp4Playing: 'Playing MP4...', mp4Fallback: 'MP4 not found — switched to AI Canvas.', copy: 'Copy', copied: '✓ Copied', hours: 'Study Hours', career: 'Target Role', quizOk: '✓ Correct', quizBad: '✕ Try again', shareTitle: 'Progress Card', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'Deep Lesson', cli: 'CLI & Lab', quiz: 'Quiz', tree: 'Skill Tree', share: 'Card & Role' } },
-        ar: { dir: 'rtl', speech: 'ar-SA', name: 'العربية', title: 'OmniIT Atlas — ١٠٠ كورس AI', sub: 'شروحات كاملة وأوامر قابلة للنسخ واختبارات وشجرة مهارات', search: 'ابحث من ١ إلى ١٠٠...', allTracks: 'كل المسارات', playAll: '▶ تشغيل AI', stop: '■ إيقاف', prev: '⏮ السابق', next: '⏭ التالي', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ إكمال', isDone: '✓ مكتمل', focus: 'تركيز', print: 'طباعة / PDF', scenePrefix: 'مشهد', doTitle: 'افعل', dontTitle: 'لا تفعل', ready: 'جاهز.', playing: 'جاري التشغيل...', mp4Playing: 'تشغيل MP4...', mp4Fallback: 'تعذر العثور على MP4 — عاد إلى Canvas.', copy: 'نسخ', copied: '✓ تم النسخ', hours: 'ساعات الدراسة', career: 'الدور الوظيفي', quizOk: '✓ صحيح', quizBad: '✕ حاول مرة أخرى', shareTitle: 'بطاقة التقدم', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'شرح مفصل', cli: 'أوامر ومختبر', quiz: 'اختبار', tree: 'شجرة المهارات', share: 'البطاقة والمهنة' } },
-        tr: { dir: 'ltr', speech: 'tr-TR', name: 'Türkçe', title: 'OmniIT Atlas — 100 Kurs', sub: 'Detaylı anlatım, CLI, testler, Skill Tree ve AI video', search: '1–100 ara...', allTracks: 'Tüm Alanlar', playAll: '▶ Başlat', stop: '■ Durdur', prev: '⏮ Önceki', next: '⏭ Sonraki', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ Tamamla', isDone: '✓ Tamamlandı', focus: 'Odak', print: 'Yazdır', scenePrefix: 'Sahne', doTitle: 'Yap', dontTitle: 'Yapma', ready: 'Hazır.', playing: 'Oynatılıyor...', mp4Playing: 'MP4 oynatılıyor...', mp4Fallback: 'MP4 yok — Canvas’a dönüldü.', copy: 'Kopyala', copied: '✓ Kopyalandı', hours: 'Saat', career: 'Rol', quizOk: '✓ Doğru', quizBad: '✕ Tekrar dene', shareTitle: 'İlerleme Kartı', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'Ders', cli: 'CLI', quiz: 'Test', tree: 'Skill Tree', share: 'Kart' } },
-        fa: { dir: 'rtl', speech: 'fa-IR', name: 'فارسی', title: 'OmniIT Atlas — ۱۰۰ دوره', sub: 'تحلیل کامل، CLI، آزمون، Skill Tree و ویدیو AI', search: 'جستجو ۱ تا ۱۰۰...', allTracks: 'همه حوزه‌ها', playAll: '▶ پخش', stop: '■ توقف', prev: '⏮ قبلی', next: '⏭ بعدی', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ تکمیل', isDone: '✓ تکمیل شد', focus: 'تمرکز', print: 'چاپ', scenePrefix: 'صحنه', doTitle: 'انجام بده', dontTitle: 'انجام نده', ready: 'آماده.', playing: 'در حال پخش...', mp4Playing: 'پخش MP4...', mp4Fallback: 'MP4 یافت نشد.', copy: 'کپی', copied: '✓ کپی شد', hours: 'ساعت', career: 'نقش', quizOk: '✓ درست', quizBad: '✕ دوباره تلاش کنید', shareTitle: 'کارت پیشرفت', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'درس', cli: 'CLI', quiz: 'آزمون', tree: 'Skill Tree', share: 'کارت' } },
-        fr: { dir: 'ltr', speech: 'fr-FR', name: 'Français', title: 'OmniIT Atlas — 100 Cours', sub: 'Cours complets, CLI, quiz, Skill Tree & vidéo IA', search: '1–100...', allTracks: 'Toutes filières', playAll: '▶ Lancer', stop: '■ Stop', prev: '⏮ Préc.', next: '⏭ Suiv.', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ Valider', isDone: '✓ Validé', focus: 'Focus', print: 'Imprimer', scenePrefix: 'Scène', doTitle: 'À faire', dontTitle: 'À éviter', ready: 'Prêt.', playing: 'Lecture...', mp4Playing: 'Lecture MP4...', mp4Fallback: 'MP4 absent.', copy: 'Copier', copied: '✓ Copié', hours: 'Heures', career: 'Rôle', quizOk: '✓ Correct', quizBad: '✕ Réessayer', shareTitle: 'Carte', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'Cours', cli: 'CLI', quiz: 'Quiz', tree: 'Skill Tree', share: 'Carte' } },
-        de: { dir: 'ltr', speech: 'de-DE', name: 'Deutsch', title: 'OmniIT Atlas — 100 Kurse', sub: 'Ausführliche Kurse, CLI, Quiz, Skill Tree & KI-Video', search: '1–100...', allTracks: 'Alle Bereiche', playAll: '▶ Start', stop: '■ Stopp', prev: '⏮ Zurück', next: '⏭ Weiter', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ Abschließen', isDone: '✓ Erledigt', focus: 'Fokus', print: 'Drucken', scenePrefix: 'Szene', doTitle: 'Machen', dontTitle: 'Vermeiden', ready: 'Bereit.', playing: 'Läuft...', mp4Playing: 'MP4 läuft...', mp4Fallback: 'MP4 fehlt.', copy: 'Kopieren', copied: '✓ Kopiert', hours: 'Stunden', career: 'Rolle', quizOk: '✓ Richtig', quizBad: '✕ Erneut', shareTitle: 'Karte', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'Kurs', cli: 'CLI', quiz: 'Quiz', tree: 'Skill Tree', share: 'Karte' } },
-        es: { dir: 'ltr', speech: 'es-ES', name: 'Español', title: 'OmniIT Atlas — 100 Cursos', sub: 'Cursos completos, CLI, quiz, Skill Tree y video IA', search: '1–100...', allTracks: 'Todas las áreas', playAll: '▶ Reproducir', stop: '■ Detener', prev: '⏮ Ant.', next: '⏭ Sig.', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ Completar', isDone: '✓ Listo', scenePrefix: 'Enfoque', doTitle: 'Hacer', dontTitle: 'Evitar', ready: 'Listo.', playing: 'Reproduciendo...', mp4Playing: 'MP4 activo...', mp4Fallback: 'Sin MP4.', copy: 'Copiar', copied: '✓ Copiado', hours: 'Horas', career: 'Rol', quizOk: '✓ Correcto', quizBad: '✕ Reintentar', shareTitle: 'Tarjeta', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: 'Curso', cli: 'CLI', quiz: 'Quiz', tree: 'Skill Tree', share: 'Tarjeta' } },
-        ja: { dir: 'ltr', speech: 'ja-JP', name: '日本語', title: 'OmniIT Atlas — 100講座', sub: '詳細解説・CLI・クイズ・Skill Tree・AI動画', search: '1〜100...', allTracks: '全分野', playAll: '▶ 再生', stop: '■ 停止', prev: '⏮ 前へ', next: '⏭ 次へ', record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ 完了', isDone: '✓ 完了', focus: '集中', print: '印刷', scenePrefix: 'シーン', doTitle: '推奨', dontTitle: '禁止', ready: '準備完了', playing: '再生中...', mp4Playing: 'MP4再生中...', mp4Fallback: 'MP4なし', copy: 'コピー', copied: '✓ コピー済', hours: '時間', career: '職種', quizOk: '✓ 正解', quizBad: '✕ 再試行', shareTitle: 'カード', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'], tabLabels: { lesson: '解説', cli: 'CLI', quiz: 'クイズ', tree: 'Skill Tree', share: 'カード' } }
+        'ku-badini': {
+          dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی بادینی',
+          title: 'OmniIT Atlas — ستودیۆیا پڕۆفیسۆرێ IT',
+          sub: 'شیکارییا ڕاستەقینە، فەرمانێن کۆپی، تاقیکرن، Skill Tree، و ڤیدیۆیا AI',
+          search: 'ل بابەتان بگەڕێ...', allTracks: 'هەمی بەش (٥)',
+          playAll: '▶ ڤیدیۆیا AI', stop: '■ ڕاوەستان', prev: '⏮ پێشتر', next: '⏭ پاشتر',
+          record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ تەمامکر', isDone: '✓ تەمام بوو',
+          focus: 'سینەما', print: 'چاپ / PDF', scenePrefix: 'دیمەن',
+          doTitle: 'چ بکە', dontTitle: 'چ نەکە', ready: 'ئامادەیە.',
+          playing: 'ڤیدیۆ و دەنگێ AI کار دکەن...', mp4Playing: 'ڤیدیۆیا MP4 کار دکەت...',
+          mp4Fallback: 'MP4 نەهاتە دیتن — زڤڕی سەر Canvasـێ AI.',
+          copy: 'کۆپی بکە', copied: '✓ هاتە کۆپیکرن', hours: 'دەمژمێر',
+          career: 'پلەیا پیشەیی', quizOk: '✓ وەڵاما ڕاست', quizBad: '✕ جارەکا دی هەول بدە',
+          shareTitle: 'کارتا پڕۆفیسۆری', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'],
+          tabLabels: { lesson: 'شیکاری', cli: 'فەرمان', quiz: 'تاقیکرن', tree: 'Skill Tree', share: 'کارت' }
+        },
+        en: {
+          dir: 'ltr', speech: 'en-US', name: 'English',
+          title: 'OmniIT Atlas — Professor IT Studio',
+          sub: 'Real incident playbooks, CLI labs, quizzes, Skill Tree & AI canvas',
+          search: 'Search modules...', allTracks: 'All Tracks (5)',
+          playAll: '▶ Play AI', stop: '■ Stop', prev: '⏮ Prev', next: '⏭ Next',
+          record: '⏺ WebM', mp4Mode: '🎬 MP4', markDone: '✓ Complete', isDone: '✓ Completed',
+          focus: 'Focus', print: 'Print / PDF', scenePrefix: 'Scene',
+          doTitle: 'Do', dontTitle: 'Don’t', ready: 'Ready.',
+          playing: 'Playing AI canvas & voice...', mp4Playing: 'Playing MP4...',
+          mp4Fallback: 'MP4 not found — switched to AI Canvas.',
+          copy: 'Copy', copied: '✓ Copied', hours: 'Hours',
+          career: 'Target Role', quizOk: '✓ Correct', quizBad: '✕ Try again',
+          shareTitle: 'Professor Card', tabs: ['lesson', 'cli', 'quiz', 'tree', 'share'],
+          tabLabels: { lesson: 'Lesson', cli: 'CLI Lab', quiz: 'Quiz', tree: 'Skill Tree', share: 'Card' }
+        }
       };
 
-      const TRACKS = [
-        { name: '01 • Zero & IT Literacy', kind: 'cs', role: 'IT Associate', hours: 4 },
-        { name: '02 • PC & Laptop Teardown', kind: 'hw', role: 'Hardware Technician', hours: 6 },
-        { name: '03 • Smartphone Repair', kind: 'hw', role: 'Mobile Repair Specialist', hours: 6 },
-        { name: '04 • OS, CLI & Support', kind: 'net', role: 'Systems Administrator', hours: 6 },
-        { name: '05 • Networking & VPN', kind: 'net', role: 'Network Engineer', hours: 7 },
-        { name: '06 • Programming & CS', kind: 'cs', role: 'Software Engineer', hours: 8 },
-        { name: '07 • Frontend & Web UI', kind: 'cs', role: 'Frontend / PWA Engineer', hours: 7 },
-        { name: '08 • Backend & Databases', kind: 'net', role: 'Backend Engineer', hours: 8 },
-        { name: '09 • Full-Stack & Mobile Apps', kind: 'cs', role: 'Full-Stack Engineer', hours: 9 },
-        { name: '10 • Cloud, Security, AI & Professor', kind: 'prof', role: 'Principal / Professor', hours: 10 }
-      ];
-
-      const TOPICS = [
-        'Binary, Hex & Logic Gates', 'CPU Architecture & Caches', 'RAM, Bus & Timing', 'Storage, NVMe & RAID', 'Power Supplies & Rails',
-        'ESD Grounding & Mats', 'Screw Mapping & Shells', 'Thermal Paste & Fans', 'Motherboard Diagnostics', 'BIOS/UEFI & Firmware',
-        'Phone Heat & Adhesive', 'Battery Flex Safety', 'Display & Digitizer Swap', 'Charging Ports & USB-C', 'Cameras & Sensors',
-        'Linux CLI & Pipes', 'Permissions & Users', 'Systemd & Daemons', 'Windows Event Logs', 'Recovery & Imaging',
-        'IPv4/IPv6 Subnetting', 'DNS & Resolution', 'Routing & BGP/OSPF', 'VLANs & Switching', 'TLS, VPN & Firewalls',
-        'Big-O & Complexity', 'Arrays, Trees & Graphs', 'Git & Branching', 'Clean Code & SOLID', 'Debugging & Profiling',
-        'Semantic HTML & Forms', 'CSS Grid & RTL/LTR', 'Accessibility (ARIA)', 'State & Rendering', 'PWA & Service Workers',
-        'REST & GraphQL APIs', 'SQL Indexing & Joins', 'Transactions & ACID', 'Redis & Caching', 'Auth, JWT & Sessions',
-        'App State & Sync', 'Offline Queues', 'Push & Deep Links', 'E2E Testing', 'Release Pipelines',
-        'Containers & Images', 'Kubernetes Basics', 'Observability & Logs', 'Zero-Trust & IAM', 'Incident Postmortems',
-        'Embeddings & RAG', 'Prompt Evaluation', 'Latency & Quantization', 'Guardrails & Fallbacks', 'Agentic Workflows',
-        'Distributed Consensus', 'Sharding & Replication', 'Rate Limiters', 'Multi-Region Failover', 'Cost Engineering',
-        'Threat Modeling', 'SBOM & Supply Chain', 'Sandboxing & Seccomp', 'Key Rotation', 'Compliance Audits',
-        'ADRs & RFCs', 'Technical Writing', 'Benchmark Design', 'Code Review Culture', 'Mentorship Frameworks',
-        'Compiler Frontends', 'IR & Optimizers', 'Memory Allocators', 'Kernel Modules', 'eBPF Telemetry',
-        'Graphics Pipelines', 'WebGL & Shaders', 'Audio DSP Basics', 'Edge Inference', 'Hardware-Software Co-design',
-        'Chaos Engineering', 'Game Days & Drills', 'SLA/SLO Design', 'Capacity Planning', 'Migration Strategies',
-        'Data Lineage', 'Streaming Pipelines', 'Schema Evolution', 'Privacy by Design', 'Open Source Governance',
-        'Research Methods', 'Peer Review Craft', 'Ethics & Safety', 'Global Localization', 'Principal Capstone'
-      ];
-
-      const COURSES = Array.from({ length: 100 }, (_, idx) => {
-        const num = idx + 1;
-        const id = `c${String(num).padStart(3, '0')}`;
-        const tr = TRACKS[Math.floor(idx / 10)];
-        const topic = TOPICS[idx % TOPICS.length];
-        const pad = String(num).padStart(3, '0');
-        return {
-          id, num, track: tr.name, kind: tr.kind, role: tr.role, hours: tr.hours,
+      const COURSES = [
+        {
+          id: 'p001', num: 1, track: '01 • Network & Packet Reality', kind: 'net',
+          role: 'Principal Network Architect', hours: 8,
           title: {
-            'ku-badini': `کۆرسێ ${num}: ${topic}`,
-            'ku-sorani': `کۆرسی ${num}: ${topic}`,
-            en: `Course ${num}: ${topic}`,
-            ar: `الكورس ${num}: ${topic}`
+            'ku-badini': 'DNS، Routing، و TLS: چاوا ئینتەرنێت ب ڕاستی گەهیتە دەستێ تە؟',
+            en: 'DNS, Routing & TLS: End-to-End Reality'
           },
           scenes: [
-            { label: 'Foundation', text: {
-              'ku-badini': `کۆرسێ ${num} ل سەر ${topic} د بەشێ ${tr.name} دا. سەرەتا پێکهاتەیێن سەرەکی، یاسایێن کارکرنێ، و جهێن پشکنینێ بزانە بێی کورتکرن.`,
-              'ku-sorani': `کۆرسی ${num} دەربارەی ${topic} لە بەشی ${tr.name}. سەرەتا پێکهاتە سەرەکییەکان و شێوازی کارکردن بناسە.`,
-              en: `Course ${num} covers ${topic} in ${tr.name}. Understand core primitives, invariants, and failure modes.`,
-              ar: `الكورس ${num} حول ${topic} في ${tr.name}. ابدأ بالمفاهيم الأساسية ونقاط الفشل.`
-            }},
-            { label: 'Teardown / Setup', text: {
-              'ku-badini': `د قۆناغا ئامادەکرنێ دا، سەلامەتییا کارەبایی و Backup بپارێزە، هەر پارچەیەکێ یان Configـەکێ ب نەخشە بپشکنە.`,
-              'ku-sorani': `لە قۆناغی ئامادەکاری، سەلامەتی و باکئەپ بپارێزە و هەر هەنگاوێک بە ڕێکی جێبەجێ بکە.`,
-              en: `In setup, isolate power/state, verify backups, and map components or configs before edits.`,
-              ar: `في التجهيز، احفظ النسخ الاحتياطية وتحقق من السلامة قبل أي تعديل.`
-            }},
-            { label: 'Hands-on Lab', text: {
-              'ku-badini': `تاقیکرنا پراکتیکی: ${topic} د سیناریۆیەکا ڕاستەقینە دا بکار بینە، لۆگان بخوێنە، و ئەگەر Short یان Bug هەبوو بێی ترس چارەسەر بکە.`,
-              'ku-sorani': `تاقیکردنەوەی پراکتیکی: ${topic} لە سیناریۆی ڕاستەقینەدا تاقی بکەرەوە و لۆگەکان بپشکنە.`,
-              en: `Hands-on lab: apply ${topic} under realistic load, inspect logs, and verify fixes with tests.`,
-              ar: `مختبر عملي: طبّق ${topic} في سيناريو واقعي وراجع السجلات.`
-            }},
-            { label: 'Professor Mastery', text: {
-              'ku-badini': `ئاستێ پڕۆفیسۆری: Trade-offـان بنڤیسە، پلانا Rollbackـێ دانێ، و فێری کەسێن دی بکە دا ببیتە ڕێبەرێ تەکنیکی.`,
-              'ku-sorani': `ئاستی پڕۆفیسۆر: هەڵسەنگاندنی بژاردەکان بکە، پلانی گەڕانەوە دابنێ، و فێری ئەوانی تر بکە.`,
-              en: `Professor tier: document trade-offs, validate rollback plans, and mentor engineers.`,
-              ar: `مستوى البروفيسور: وثّق المفاضلات واختبر خطط التراجع ودرّب الآخرين.`
-            }}
+            { label: 'Resolution', text: { 'ku-badini': 'ئێکەم جوداهییا کو پڕۆفیسۆر دبینیت: ئایا کێشا تە د Resolverـێ DNS دا یە یان د Cacheـێ ناڤخۆیی دا؟', en: 'First distinction: local cache vs recursive resolver failure.' } },
+            { label: 'Path & MTU', text: { 'ku-badini': 'پاکێت د ناڤ BGP و VPNـان دا دەرباز دبن؛ ئەگەر MTU کێم بیت، هەندەک سایت ڤەنابن و هندەکێن دی کار دکەن.', en: 'MTU blackholes break selective sites while ping still works.' } },
+            { label: 'Handshake', text: { 'ku-badini': 'سەعاتا سیستەمی و Chainـا Certificateـی بپشکنە بەریا کو بێژی فایەروۆلێ بڕی.', en: 'Check clock skew and cert chains before blaming firewalls.' } },
+            { label: 'Professor Rule', text: { 'ku-badini': 'یاسا: هەر دوو لایان ب کاتێن UTC ببەستە و بێی Snapshot گوهۆڕینێ نەکە.', en: 'Rule: correlate client and edge logs in UTC with rollback ready.' } }
           ],
           notes: {
-            'ku-badini': `کۆرسێ ${pad} (${topic}) د ناڤ بەشێ ${tr.name} دا هاتییە داڕشتن بۆ پیشەیا ${tr.role} (${tr.hours} دەمژمێر). ل گەل Multimeter / Log inspection و تاقیکرنا خۆکار بکە.`,
-            'ku-sorani': `کۆرسی ${pad} (${topic}) بۆ پیشەی ${tr.role} (${tr.hours} کاتژمێر) داڕێژراوە.`,
-            en: `Course ${pad} (${topic}) prepares you for ${tr.role} (${tr.hours}h). Combine diagnostics, CLI labs, and quiz checks.`,
-            ar: `الكورس ${pad} (${topic}) يهيئك لدور ${tr.role} (${tr.hours} ساعات).`
+            'ku-badini': 'د زۆربەیا تۆڕان دا «ئینتەرنێت نینە» مانایێ وێ نینە هێل بڕیە؛ گەلەک جاران Split-DNS یان Expired Intermediate Cert کێشەیێ چێدکەت.',
+            en: 'Most outages are DNS, MTU, or cert-chain mismatches rather than dead links.'
           },
-          cli: `# Course ${pad} — ${topic}\ngit status && uname -a\n# Inspect logs / diagnostics safely\njournalctl -n 25 --no-pager 2>/dev/null || echo "Verify hardware/config state"`,
+          cli: 'dig +trace example.com\ncurl -Iv https://example.com 2>&1 | grep -E "subject:|expire|SSL"\nping -M do -s 1472 1.1.1.1',
           quiz: {
-            q: {
-              'ku-badini': `د کۆرسێ ${num} (${topic}) دا، ئێکەم هەنگاڤا دروست بەریا گوهۆڕینێ چییە؟`,
-              'ku-sorani': `لە کۆرسی ${num} (${topic})، یەکەم هەنگاوی دروست پێش گۆڕانکاری چییە؟`,
-              en: `In Course ${num} (${topic}), what is the safest first step before changing state?`,
-              ar: `في الكورس ${num} (${topic})، ما أول خطوة آمنة قبل التعديل؟`
-            },
+            q: { 'ku-badini': 'ئەگەر ping کار بکەت بەلێ HTTPS ل سەر سایتەکێ دیار نەبیت، پشکنینا هەرە زیرەک چییە؟', en: 'If ICMP ping works but HTTPS fails on one domain, what do you check first?' },
             opts: [
-              { 'ku-badini': 'پشکنینا سەلامەتی، Backup، و خواندنا لۆگان', 'ku-sorani': 'پشکنینی سەلامەتی، باکئەپ، و خوێندنەوەی لۆگ', en: 'Verify safety, backup, and inspect logs', ar: 'التحقق من السلامة والنسخ الاحتياطي وقراءة السجل' },
-              { 'ku-badini': 'ژێبرنا هەمی فایلان بێی پشکنین', 'ku-sorani': 'سڕینەوەی هەموو فایلەکان بەبێ پشکنین', en: 'Delete files without checking', ar: 'حذف الملفات دون فحص' }
+              { 'ku-badini': 'Certificate Chain، SNI، و MTU/TLS Handshake', en: 'Cert chain, SNI, and TLS/MTU handshake' },
+              { 'ku-badini': 'فۆرماتکرنا ئامێرێ بکارهێنەری', en: 'Reformatting the client machine' }
             ],
             ans: 0
           },
-          do: ['بەریا هەر کارەکی پشکنین و Backup بکە.', 'لۆگ، پێڤەر، و دەرئەنجامان تۆمار بکە.'],
-          dont: ['بێی تێگەهشتن فەرمانێن وێرانکەر جێبەجێ نەکە.', 'سەلامەتییا کارەبێ و داتایان نەهێلە.']
-        };
-      });
+          do: ['هەردەم ب dig و curl -Iv دەست پێ بکە.', 'جوداهییا ناڤبەرا IPv4 و IPv6 د لۆگان دا بنڤیسە.'],
+          dont: ['بێی پشکنینا کاتی، SSLـێ Disabled نەکە.', 'ل سەر سێرڤەرێ Live بێی Testـکرن Route نەگوهۆڕە.']
+        },
+        {
+          id: 'p002', num: 2, track: '02 • Linux Kernel & Incident Triage', kind: 'net',
+          role: 'Staff SRE / Kernel Engineer', hours: 10,
+          title: {
+            'ku-badini': 'سێرڤەر خەندقاندی یە؟ خوێندنا Load، iowait، و OOM ب ٩٠ چرکەیان',
+            en: 'Server Wedged? Load, iowait & OOM in 90s'
+          },
+          scenes: [
+            { label: 'CPU vs Wait', text: { 'ku-badini': 'Loadـێ بلند ب تنێ مانایێ CPUـێ تژی نینە؛ ئەگەر iowait بلند بیت، دیسک یان NFS دڕاوەستیت.', en: 'High load with high iowait points to storage stalls, not pure CPU.' } },
+            { label: 'Memory Pressure', text: { 'ku-badini': 'بەریا Restartـکرنێ، dmesg بپشکنە کا OOM Killer پرۆسەیەکا گرنگ کوشتیە یان نە.', en: 'Inspect dmesg for OOM kills before blind restarts.' } },
+            { label: 'Descriptors', text: { 'ku-badini': 'هەندێک جاران RAM و CPU خاڵینە بەلێ File Descriptors یان Ephemeral Ports تەمام بووینە.', en: 'Exhausted file descriptors or sockets mimic dead servers.' } },
+            { label: 'Professor Rule', text: { 'ku-badini': 'یاسا: بەریا Killـکرنێ، Snapshotـەکا کورت بگرە دا هۆکارێ ڕاستەقینە نەچیت.', en: 'Rule: capture a quick diagnostic snapshot before terminating processes.' } }
+          ],
+          notes: {
+            'ku-badini': 'ل کاتی Incidentـێ دا، بڕیارا هەرە گرنگ ئەوە کو تو «نیشانەیێ» ژ «هۆکاری» جودا بکەی.',
+            en: 'Separate symptoms from root causes using non-destructive telemetry.'
+          },
+          cli: 'uptime && free -h\niostat -xz 1 3\ndmesg -T | tail -n 30',
+          quiz: {
+            q: { 'ku-badini': 'چ دەمێ Restartـکرنا خێرا یا سێرڤەری دێ بەڵگەیێن کێشەیێ ژ ناڤ بەت؟', en: 'When does an immediate reboot destroy incident evidence?' },
+            opts: [
+              { 'ku-badini': 'بەریا خواندنا dmesg و پشکنینا Socket/FDـیان', en: 'Before reading dmesg and socket/FD state' },
+              { 'ku-badini': 'پشتی پاشەکەوتکرنا لۆگان', en: 'After saving logs' }
+            ],
+            ans: 0
+          },
+          do: ['دۆخێ Disk، RAM، و Socketـان پێکڤە بخوێنە.', 'پلانا Rollbackـێ بەریا Deployـێ ئامادە بکە.'],
+          dont: ['ب kill -9 دەست پێ نەکە بێی زانینا پرۆسەیێ.', 'لۆگێن کۆن بێی Archive ژێ نەبە.']
+        },
+        {
+          id: 'p003', num: 3, track: '03 • Hardware, Power Rails & Thermal Physics', kind: 'hw',
+          role: 'Board-Level Hardware Professor', hours: 9,
+          title: {
+            'ku-badini': 'شۆرتێ مەزەربۆردێ و Thermal Throttling: چاوا ب زانست چارەسەر بکەی؟',
+            en: 'Power Rails, Shorts & Thermal Physics'
+          },
+          scenes: [
+            { label: 'Rails', text: { 'ku-badini': 'د هەر ئامێرەکێ دا، هێلا سەرەکی جودایە ژ هێلێن VRMـێ یێن پشتی Switchـێ.', en: 'Separate primary input rails from downstream VRM rails.' } },
+            { label: 'Current Limit', text: { 'ku-badini': 'دەمێ Bench Power Supply بکار دینی، Current Limitـێ کێم دانێ دا Traceـێن PCB نەشۆطن.', en: 'Cap current limits on bench supplies to protect PCB traces.' } },
+            { label: 'Heat Path', text: { 'ku-badini': 'گەرمی ب تنێ ب Pasteـێ ناهێتە چارەسەرکرن؛ Mounting Pressure و Heatsink Finـێن پاک گرنگن.', en: 'Paste cannot fix uneven mounting pressure or clogged fins.' } },
+            { label: 'Professor Rule', text: { 'ku-badini': 'یاسا: پێڤانا بێ-هێز بەریا ڤۆڵتیژا بەرز.', en: 'Rule: unpowered checks before energizing suspect rails.' } }
+          ],
+          notes: {
+            'ku-badini': 'تێکەلکرنا Thermal Pasteـێ زێدە یان نەبەستنا Shieldـێن RF د مۆبایلان دا ژی دبتە ئەگەرێ گەرمبوون و بێ-سینگنالیێ.',
+            en: 'Missing RF shields and bad mounting cause both heat and signal drops.'
+          },
+          cli: '# Lab checklist (no destructive command)\n# 1. Measure resistance to ground on suspect rail\n# 2. Verify thermal camera / freeze-spray hotspot\n# 3. Re-seat heatsink with cross-pattern torque',
+          quiz: {
+            q: { 'ku-badini': 'بەریا پێدانا ڤۆڵتیژێ ل سەر بۆردەکێ گومانلێکری، چ دهێتە پشکنین؟', en: 'Before applying power to a suspect board, what comes first?' },
+            opts: [
+              { 'ku-badini': 'پشکنینا Short/Resistance ل سەر هێلان', en: 'Resistance/short checks on power rails' },
+              { 'ku-badini': 'بلندکرنا ڤۆڵتیژێ بۆ تاقیکرنێ', en: 'Cranking voltage to force a fault' }
+            ],
+            ans: 0
+          },
+          do: ['نەخشەیا Screw و Shieldـان ب وێنە بپارێزە.', 'پشتی چاککرنێ Stress Testـێ گەرمیێ بکە.'],
+          dont: ['بێی پشکنین پاترییا تێکچوو گەرم یان قوڵ نەکە.', 'بێی Grounding دەست ل ICـیان نەدە.']
+        },
+        {
+          id: 'p004', num: 4, track: '04 • Zero-Trust Security & Auth Failure Modes', kind: 'net',
+          role: 'Security Architect', hours: 9,
+          title: {
+            'ku-badini': 'JWT، Session، و Supply-Chain: جهێن هەرە مەترسیدار د سۆفتوێرێ دا',
+            en: 'Auth, Tokens & Supply-Chain Traps'
+          },
+          scenes: [
+            { label: 'Token Scope', text: { 'ku-badini': 'Tokenـێ درێژ-ژیان بێی Revocation، دەمێ Leak دبیت، هەتا ب سەرڤەچوونێ دمینیتە چالاک.', en: 'Long-lived unrevocable tokens stay usable until expiry.' } },
+            { label: 'Secrets', text: { 'ku-badini': 'کلیلێن API د Frontend یان Git History دا هەرگیز ب تەمامێ ناهێنە پاراستن ب تنێ ب ژێبرنا فایلێ.', en: 'Deleting a file does not revoke a key already in git history.' } },
+            { label: 'Blast Radius', text: { 'ku-badini': 'Least Privilege مانایێ وێ ئەوە هەر Service ب تنێ دەسەڵاتا کارێ خۆ هەبیت.', en: 'Scope credentials to the smallest necessary blast radius.' } },
+            { label: 'Professor Rule', text: { 'ku-badini': 'یاسا: Rotationـا بێ-ڕاوەستان بەریا هەر ڕوودانەکێ.', en: 'Rule: practice dual-key rotation before an incident forces it.' } }
+          ],
+          notes: {
+            'ku-badini': 'سەرکەفتنا سکیوریتیێ ب «نەبوونا هەڵەیان» نینە، بەلێ ب «کێمبوونا مەترسییا هەڵەیێ» یە.',
+            en: 'Security resilience is measured by blast radius, not zero mistakes.'
+          },
+          cli: 'git log -S "API_KEY" --oneline\nopenssl x509 -in cert.pem -noout -dates -subject',
+          quiz: {
+            q: { 'ku-badini': 'ئەگەر کلیلەکێ نهێنی د Repoـی دا هاتبیتە Commit کرن، چ دڤێت بهێتە کرن؟', en: 'If a secret key was committed to a repository, what must happen?' },
+            opts: [
+              { 'ku-badini': 'Revoke/Rotateـکرنا کلیلێ و پاقژکرنا Historyـێ', en: 'Revoke/rotate the secret and scrub history' },
+              { 'ku-badini': 'ب تنێ گوهۆڕینا ناڤێ Variableـی', en: 'Only rename the variable locally' }
+            ],
+            ans: 0
+          },
+          do: ['Audit Logـێن چوونا ژوورێ بپارێزە.', 'MFA و WebAuthn ل سەر هەمی Accountـان چالاک بکە.'],
+          dont: ['نهێنییان د Client JS دا نەهێلە.', 'بێی Backupـێ Keyـان ل سەر Production نەگوهۆڕە.']
+        },
+        {
+          id: 'p005', num: 5, track: '05 • Distributed Systems, Databases & AI Reliability', kind: 'cs',
+          role: 'Chief Systems Professor', hours: 11,
+          title: {
+            'ku-badini': 'Idempotency، Queue Backpressure، و AI Guardrails د سیستەمێن مەزن دا',
+            en: 'Idempotency, Backpressure & AI Guardrails'
+          },
+          scenes: [
+            { label: 'Retries', text: { 'ku-badini': 'Retry بێی Jitter و Idempotency دبتە ئەگەرێ DDoSـا خۆیی ل سەر Databaseـا تە.', en: 'Unbounded retries without jitter trigger retry storms.' } },
+            { label: 'Indexes', text: { 'ku-badini': 'Queryـەکا سست د SQL دا زووتر ژ هەر Scaleـکرنەکا ئاسنی ب Explain Plan چارە دبیت.', en: 'Fix bad query plans before throwing bigger hardware at SQL.' } },
+            { label: 'AI Fallbacks', text: { 'ku-badini': 'سیستەمێ AIـێ پڕۆفیسۆری دڤێت Timeout، Schema Validation، و Deterministic Fallback هەبن.', en: 'Production AI requires timeouts, schema checks, and fallbacks.' } },
+            { label: 'Professor Rule', text: { 'ku-badini': 'یاسا: هەر Requestـەک دڤێت Trace ID هەبیت دا ژ UI هەتا DB و Model بهێتە شۆپاندن.', en: 'Rule: propagate trace IDs across UI, API, DB, and AI calls.' } }
+          ],
+          notes: {
+            'ku-badini': 'ئەندازیارێ پڕۆفیسۆر نە ب تنێ دزانیت چاوا بنڤیسیت، بەلێ دزانیت دەمێ سیستەم ژێردەست دبیت چاوا ب پارێزیت.',
+            en: 'Principal engineers design for graceful degradation under peak load.'
+          },
+          cli: 'EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM events WHERE created_at > NOW() - INTERVAL "1 hour";',
+          quiz: {
+            q: { 'ku-badini': 'مەرەما سەرەکی ژ Idempotency Key د APIـان دا چییە؟', en: 'What is the primary purpose of an idempotency key?' },
+            opts: [
+              { 'ku-badini': 'ڕێگریکرن ژ دووبارەبوونا کارێن هەستیار ل دەمێ Retryـێ', en: 'Preventing duplicate side effects on retries' },
+              { 'ku-badini': 'بلندکرنا قەبارەیێ Cacheـی بێی سنوور', en: 'Unbounded cache growth' }
+            ],
+            ans: 0
+          },
+          do: ['Exponential Backoff + Jitter بکار بینە.', 'SLO و Error Budgetـێن ڕوون دابنێ.'],
+          dont: ['بێی Timeout داخوازیێن دەرەکی نەهێلە.', 'دەرئەنجامێ AIـێ بێی Validation ڕاستەوخۆ جێبەجێ نەکە.']
+        }
+      ];
 
-      const STORAGE_KEY = 'omni_100_ultimate_done_v1';
+      const TRACKS = [...new Set(COURSES.map((c) => c.track))];
+      const STORAGE_KEY = 'omni_prof_done_v1';
       let done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
       let lang = 'ku-badini';
       let trackFilter = 'ALL';
@@ -400,7 +462,6 @@
       let activeTab = 'lesson';
       let playing = false;
       let mp4Mode = false;
-      let mp4TriedFallbackLang = false;
       let quizResult = null;
       let animId = null;
       let recorder = null;
@@ -409,14 +470,13 @@
       let fallbackAudio = null;
 
       const $ = (id) => document.getElementById(id);
-      const pick = (obj) => obj[lang] || obj['ku-badini'] || obj.en || Object.values(obj)[0];
+      const pick = (obj) => obj[lang] || obj['ku-badini'] || obj.en;
       const saveDone = () => localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
 
       function loadVoices() {
         if (!('speechSynthesis' in window)) return;
         voices = window.speechSynthesis.getVoices() || [];
-        const sel = $('voiceSelect');
-        sel.innerHTML = '<option value="">Auto Voice</option>' + voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+        $('voiceSelect').innerHTML = '<option value="">Auto Voice</option>' + voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
       }
       if ('speechSynthesis' in window) {
         loadVoices();
@@ -433,7 +493,7 @@
 
       function renderTrackSelect() {
         const L = LANGS[lang];
-        $('trackSelect').innerHTML = `<option value="ALL">${L.allTracks}</option>` + TRACKS.map((t) => `<option value="${t.name}">${t.name}</option>`).join('');
+        $('trackSelect').innerHTML = `<option value="ALL">${L.allTracks}</option>` + TRACKS.map((t) => `<option value="${t}">${t}</option>`).join('');
         $('trackSelect').value = trackFilter;
       }
 
@@ -517,32 +577,17 @@
           const h = (canvas.height = canvas.clientHeight || 330);
           ctx.fillStyle = '#050c1a'; ctx.fillRect(0, 0, w, h);
 
-          if (course.kind === 'hw') {
-            for (let l = 0; l < 4; l++) {
-              const y = 78 + l * 42 + Math.sin(t + l) * 3;
-              ctx.strokeStyle = l === sceneIdx ? '#34d399' : 'rgba(56,189,248,0.35)';
-              ctx.lineWidth = 2;
-              ctx.strokeRect(w * 0.16, y, w * 0.68, 24);
-            }
-          } else if (course.kind === 'net') {
-            const px = (w * 0.18) + ((t * 48) % (w * 0.64));
-            ctx.strokeStyle = 'rgba(56,189,248,0.45)';
-            ctx.beginPath(); ctx.moveTo(w * 0.18, h * 0.45); ctx.lineTo(w * 0.82, h * 0.45); ctx.stroke();
-            ctx.fillStyle = '#fbbf24';
-            ctx.beginPath(); ctx.arc(px, h * 0.45, 9, 0, Math.PI * 2); ctx.fill();
-          } else {
-            const cy = h * 0.45;
-            for (let i = 0; i < course.scenes.length; i++) {
-              const x = (w / (course.scenes.length + 1)) * (i + 1);
-              const active = i === sceneIdx;
-              ctx.fillStyle = active ? '#38bdf8' : 'rgba(158,180,207,0.35)';
-              ctx.beginPath(); ctx.arc(x, cy, active ? 17 + Math.sin(t * 2) * 3 : 10, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#eef5ff'; ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'center';
-              ctx.fillText(`${i + 1}. ${course.scenes[i].label}`, x, cy + 34);
-            }
+          const cy = h * 0.45;
+          for (let i = 0; i < course.scenes.length; i++) {
+            const x = (w / (course.scenes.length + 1)) * (i + 1);
+            const active = i === sceneIdx;
+            ctx.fillStyle = active ? '#38bdf8' : 'rgba(158,180,207,0.35)';
+            ctx.beginPath(); ctx.arc(x, cy, active ? 17 + Math.sin(t * 2) * 3 : 10, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#eef5ff'; ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`${i + 1}. ${course.scenes[i].label}`, x, cy + 34);
           }
           ctx.fillStyle = '#9eb4cf'; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(`${LANGS[lang].name} • ${course.num}/100 • ${course.role}`, w * 0.5, 32);
+          ctx.fillText(`${LANGS[lang].name} • ${course.num}/${COURSES.length} • ${course.role}`, w * 0.5, 32);
           animId = requestAnimationFrame(frame);
         };
         frame();
@@ -558,7 +603,7 @@
           host.innerHTML = `
             <div class="card">
               <h3>${L.tabLabels.cli}</h3>
-              <pre class="cli" id="cliBlock">${course.cli}</pre>
+              <pre class="cli">${course.cli}</pre>
               <button type="button" class="primary" id="btnCopyCli">${L.copy}</button>
             </div>`;
           $('btnCopyCli').addEventListener('click', () => {
@@ -585,9 +630,9 @@
         } else if (activeTab === 'tree') {
           host.innerHTML = `
             <div class="card">
-              <h3>${L.tabLabels.tree} (1–100)</h3>
+              <h3>${L.tabLabels.tree}</h3>
               <div class="skill-grid">
-                ${COURSES.map((c) => `<button type="button" class="node-btn ${done.has(c.id) ? 'done' : ''} ${c.id === course.id ? 'cur' : ''}" data-n="${c.id}">${c.num}</button>`).join('')}
+                ${COURSES.map((c) => `<button type="button" class="node-btn ${done.has(c.id) ? 'done' : ''} ${c.id === course.id ? 'cur' : ''}" data-n="${c.id}">P0${c.num}</button>`).join('')}
               </div>
             </div>`;
           host.querySelectorAll('[data-n]').forEach((b) => {
@@ -599,7 +644,7 @@
             <div class="share-card">
               <h3 style="margin:0 0 8px;color:var(--gold)">${L.shareTitle} — OmniIT Atlas</h3>
               <div><strong>${pick(course.title)}</strong></div>
-              <div style="margin-top:6px">${L.career}: <strong>${course.role}</strong> • ${pct}% (${done.size}/100)</div>
+              <div style="margin-top:6px">${L.career}: <strong>${course.role}</strong> • ${pct}% (${done.size}/${COURSES.length})</div>
             </div>`;
         }
       }
@@ -651,7 +696,7 @@
           </button>
         `).join('');
         $('courseList').querySelectorAll('.course-btn').forEach((btn) => {
-          btn.addEventListener('click', () => { stopAll(); mp4TriedFallbackLang = false; courseId = btn.getAttribute('data-id'); sceneIdx = 0; quizResult = null; render(); });
+          btn.addEventListener('click', () => { stopAll(); courseId = btn.getAttribute('data-id'); sceneIdx = 0; quizResult = null; render(); });
         });
 
         $('courseTitle').textContent = pick(activeCourse.title);
@@ -669,19 +714,12 @@
         if (mp4Mode) {
           cvs.style.display = 'none'; vid.style.display = 'block';
           vid.onerror = () => {
-            if (!mp4TriedFallbackLang && lang !== 'en') {
-              mp4TriedFallbackLang = true;
-              vid.src = `ai-media/en/${activeCourse.id}.mp4`;
-              vid.load();
-              return;
-            }
-            mp4Mode = false; mp4TriedFallbackLang = false; vid.pause(); vid.style.display = 'none'; cvs.style.display = 'block';
+            mp4Mode = false; vid.pause(); vid.style.display = 'none'; cvs.style.display = 'block';
             $('btnMp4Mode').textContent = L.mp4Mode; startCanvas(activeCourse);
-            $('statusLine').textContent = `${L.mp4Fallback} (ai-media/${lang}/${activeCourse.id}.mp4)`;
+            $('statusLine').textContent = L.mp4Fallback;
           };
           vid.onplaying = () => { $('statusLine').textContent = L.mp4Playing; };
-          vid.src = `ai-media/${lang}/${activeCourse.id}.mp4`;
-          vid.load();
+          vid.src = `ai-media/${lang}/${activeCourse.id}-s${sceneIdx + 1}.mp4`;
         } else {
           vid.onerror = null; vid.onplaying = null; vid.pause(); vid.style.display = 'none'; cvs.style.display = 'block';
           startCanvas(activeCourse);
@@ -697,7 +735,7 @@
         }
       }
 
-      $('langSelect').addEventListener('change', (e) => { stopAll(); mp4TriedFallbackLang = false; lang = e.target.value; renderTrackSelect(); render(); });
+      $('langSelect').addEventListener('change', (e) => { stopAll(); lang = e.target.value; renderTrackSelect(); render(); });
       $('trackSelect').addEventListener('change', (e) => { trackFilter = e.target.value; render(); });
       $('searchInput').addEventListener('input', (e) => { query = e.target.value; render(); });
       $('btnDone').addEventListener('click', () => { if (done.has(courseId)) done.delete(courseId); else done.add(courseId); saveDone(); render(); });
@@ -706,19 +744,12 @@
       $('btnExportJson').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(COURSES, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'omni-it-atlas-100.json'; a.click();
+        const a = document.createElement('a'); a.href = url; a.download = 'omni-it-professor-5.json'; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
       });
       $('btnPlayAll').addEventListener('click', () => {
         const course = COURSES.find((c) => c.id === courseId) || COURSES[0];
-        if (mp4Mode) {
-          const v = $('aiVideo');
-          v.play().catch(() => {
-            v.muted = true;
-            v.play().catch(() => {});
-          });
-          return;
-        }
+        if (mp4Mode) { $('aiVideo').play().catch(() => {}); return; }
         playing = true; speakScene(course, sceneIdx, true);
       });
       $('btnStop').addEventListener('click', stopAll);
@@ -730,7 +761,7 @@
         const course = COURSES.find((c) => c.id === courseId) || COURSES[0];
         sceneIdx = Math.min(course.scenes.length - 1, sceneIdx + 1); quizResult = null; speakScene(course, sceneIdx, playing);
       });
-      $('btnMp4Mode').addEventListener('click', () => { stopAll(); mp4TriedFallbackLang = false; mp4Mode = !mp4Mode; render(); });
+      $('btnMp4Mode').addEventListener('click', () => { stopAll(); mp4Mode = !mp4Mode; render(); });
       $('btnRecord').addEventListener('click', () => {
         if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
         const stream = $('aiCanvas').captureStream ? $('aiCanvas').captureStream(30) : null;
