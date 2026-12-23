@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OmniIT Atlas — 0 to Professor</title>
+  <style>
+    :root {
+      --bg: #050913;
+      --panel: #0c1526;
+      --panel-2: #111e36;
+      --border: rgba(125, 196, 255, 0.2);
+      --text: #eef5ff;
+      --muted: #9eb3cc;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fb7185;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #0d1d38 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 14px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      padding: 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button {
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #fff; }
+    .stats {
+      margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+    }
+    .stat {
+      padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--border);
+    }
+    .stat .k { font-size: 12px; color: var(--muted); }
+    .stat .v { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--accent); }
+    .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); width: 0%; }
+    .grid { margin-top: 16px; display: grid; grid-template-columns: 320px 1fr; gap: 14px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .stages {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
+      max-height: 72dvh; overflow: auto;
+    }
+    .stage-btn {
+      text-align: start; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03);
+      border: 1px solid transparent; display: flex; flex-direction: column; gap: 3px;
+    }
+    .stage-btn.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); }
+    .stage-btn small { color: var(--muted); font-size: 11px; }
+    .detail {
+      padding: 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn.active { background: rgba(52, 211, 153, 0.18); border-color: var(--ok); color: #fff; }
+    .box {
+      padding: 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--border);
+      margin-bottom: 12px; line-height: 1.7;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .do-box { border-color: rgba(52, 211, 153, 0.4); }
+    .dont-box { border-color: rgba(251, 113, 133, 0.4); }
+    .do-box h3 { margin: 0 0 8px; color: var(--ok); font-size: 15px; }
+    .dont-box h3 { margin: 0 0 8px; color: var(--warn); font-size: 15px; }
+    ul { margin: 0; padding-inline-start: 18px; }
+    li { margin-bottom: 6px; }
+    .step-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); margin-bottom: 8px;
+    }
+    .step-num {
+      min-width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(56,189,248,0.2); color: var(--accent); font-weight: 800; font-size: 12px;
+    }
+    .audio-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251,191,36,0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="tTitle">OmniIT Atlas</h1>
+        <p class="sub" id="tSub">نەخشەیێ جیهانی یێ IT ژ 0 هەتا پڕۆفیسۆری — دەنگ + نڤیسین + Hardware + Software</p>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="ku">کوردی (بادینی/RTL)</option>
+          <option value="ar">العربية (RTL)</option>
+          <option value="en">English (LTR)</option>
+        </select>
+        <button type="button" class="primary" id="btnComplete">✓ تەمامکرنا مەرحەلەیێ</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><div class="k" id="kProg">پێشڤەچوونا گشتی</div><div class="v" id="vProg">0%</div><div class="bar"><i id="barProg"></i></div></div>
+      <div class="stat"><div class="k" id="kStages">هژمارا مەرحەلان</div><div class="v" id="vStages">9</div></div>
+      <div class="stat"><div class="k" id="kRank">پلەیا نوکە</div><div class="v" id="vRank">Starter</div></div>
+    </section>
+
+    <section class="grid">
+      <aside class="stages" id="stageList"></aside>
+      <main class="detail" id="detailPane"></main>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STAGES = [
+        {
+          id: 1, key: 'zero',
+          ku: { name: '١. بناغەیێ 0 (Zero)', tag: 'دەستپێک', summary: 'تێگەهشتنا ڕاستەقینە یا IT بێی بەرزەبوون: داتا، باینەری، فایل سیستەم، و هەلبژارتنا ڕێکێ.',
+            do: ['هەر ڕۆژ ٣٠ خولەک ب شێوەیێ بەردەوام بخوێنە و بنڤیسە.', 'تێبینییێن خۆ ب زمانێ خۆ ب پارێزە.', 'فێری گەڕانا دروست بە د دۆکیومێنتێن فەرمی دا.'],
+            dont: ['ب هەمی کۆرسان پێکڤە دەست پێ نەکە.', 'ناڤێ تەکنۆلۆژییان ژ بەر نەکە بێی تێگەهشتنا کارێ وان.'],
+            steps: ['سیستەمێ ژمارەیێن Binary و Hex بزانە.', 'جوداهییا RAM، Storage، CPU، و GPU بزانە.', 'پلانەکا ٩٠ ڕۆژی بۆ خۆ دابنێ.'],
+            project: 'چێکرنا پەڕەیەکا تێبینییان یا Markdown بۆ ڕێکخستنا فێربوونێ.'
+          },
+          ar: { name: '١. أساس الصفر (Zero)', tag: 'البداية', summary: 'فهم حقيقي لتقنية المعلومات بدون تشتت: البيانات، النظام الثنائي، الملفات، واختيار المسار.',
+            do: ['التزم بـ ٣٠ دقيقة يومياً مع التطبيق.', 'اكتب الملاحظات بأسلوبك.', 'تعلم قراءة التوثيق الرسمي.'],
+            dont: ['لا تبدأ بعشر دورات في وقت واحد.', 'لا تحفظ المصطلحات دون فهم وظيفتها.'],
+            steps: ['افهم Binary و Hex.', 'ميّز بين RAM و Storage و CPU و GPU.', 'ضع خطة ٩٠ يوماً.'],
+            project: 'تنظيم سجل تعلم شخصي لمشاريعك.'
+          },
+          en: { name: '1. Zero Foundation', tag: 'Start', summary: 'Real IT fundamentals without hype: binary, filesystems, mental models, and path selection.',
+            do: ['Practice 30 minutes daily with notes.', 'Explain concepts in your own words.', 'Read official docs before tutorials.'],
+            dont: ['Start 5 courses at once.', 'Memorize buzzwords without mechanisms.'],
+            steps: ['Learn Binary and Hex.', 'Understand CPU, RAM, Storage, and GPU.', 'Draft a 90-day learning plan.'],
+            project: 'Build a personal IT study log and glossary.'
+          }
+        },
+        {
+          id: 2, key: 'hardware',
+          ku: { name: '٢. Hardware و ڤەکرنا ئامیران', tag: 'مۆبایل و PC', summary: 'ڤەکرنا کۆمپیۆتەر و مۆبایلان ب سەلامەتی، ESD، Thermal paste، باتری و شاشە.',
+            do: ['بەریا ڤەکرنێ کارەب/باتریێ ببڕە و وێنەیێ بڕغییان بگرە.', 'ئامیرێن پلاستیکی (Spudger) بکار بینە.', 'بڕغییان ب ڕێزبەندی دانێ.'],
+            dont: ['فلات-کێبڵان ب زۆری ڕانەکێشە.', 'باترییا Lithium ب ئامیرێ تیژ قۆل نەکە.'],
+            steps: ['نەخشەیێ کیس/لابتۆپی بپشکنە و بڕغییان ڤەکە.', 'فلاتێن باتریێ و شاشەیێ ب نەرمی جودا بکە.', 'پاقژکرن و گوهۆڕینا Thermal paste یان پارچەی.'],
+            project: 'چێکرنا Checklistـێ ڤەکرنا ئامیران ب وێنە و تێبینی.'
+          },
+          ar: { name: '٢. الهاردوير وفك الأجهزة', tag: 'موبايل و PC', summary: 'فك الحواسيب والهواتف بأمان: ESD، المعجون الحراري، البطارية، والشاشة.',
+            do: ['افصل الطاقة وصوّر أماكن البراغي.', 'استخدم أدوات بلاستيكية.', 'رتّب البراغي حسب الطول.'],
+            dont: ['لا تشد الكابلات المرنة بقوة.', 'لا تثقب بطارية الليثيوم بأداة معدنية.'],
+            steps: ['افحص الهيكل وأزل البراغي.', 'افصل موصل البطارية أولاً.', 'نظّف واستبدل المعجون أو القطعة.'],
+            project: 'إعداد قائمة فحص أمان قبل أي صيانة.'
+          },
+          en: { name: '2. Hardware & Teardown', tag: 'Mobile & PC', summary: 'Safe PC and phone disassembly: ESD discipline, thermal paste, batteries, and displays.',
+            do: ['Disconnect power and map screw locations.', 'Use plastic spudgers.', 'Group screws by length.'],
+            dont: ['Yank ribbon cables.', 'Puncture lithium batteries with metal tools.'],
+            steps: ['Inspect chassis and remove fasteners.', 'Disconnect battery flex first.', 'Clean, repaste or swap, and test before sealing.'],
+            project: 'Create a reusable teardown safety checklist.'
+          }
+        },
+        {
+          id: 3, key: 'os',
+          ku: { name: '٣. OS و Support', tag: 'CLI & Helpdesk', summary: 'Windows، Linux، macOS، iOS/Android، و شێوازێ ڕاستەقینەیێ Troubleshooting.',
+            do: ['ژ سێمپتۆمێ دەست پێ بکە و لۆگان بخوێنە.', 'فەرمانێن سەرەکی یێن Terminal/PowerShell بزانە.', 'بەریا گوهۆڕینێ Backup چێکە.'],
+            dont: ['فەرمانێن نەناس ژ ئینتەرنێتێ کۆپی نەکە و جێبەجێ نەکە.', 'Registry یان System files بێی Backup نەسڕە.'],
+            steps: ['پشکنینا Disk، CPU، Memory، و Network.', 'تاقیکرنا Safe Mode یان Live USB.', 'دۆکیومێنتکرنا چارەسەرییێ.'],
+            project: 'نڤیسینا ڕێبەرێ چارەسەرکرنا ١٠ کێشەیێن ڕۆژانە.'
+          },
+          ar: { name: '٣. أنظمة التشغيل والدعم', tag: 'CLI و Helpdesk', summary: 'Windows و Linux و macOS و iOS/Android ومنهجية تشخيص الأعطال.',
+            do: ['ابدأ من الأعراض واقرأ السجلات.', 'أتقن أوامر الطرفية الأساسية.', 'خذ نسخة احتياطية قبل التعديل.'],
+            dont: ['لا تنفذ أوامر مجهولة.', 'لا تحذف ملفات النظام دون نسخ احتياطي.'],
+            steps: ['افحص القرص والذاكرة والشبكة.', 'جرّب الوضع الآمن.', 'وثّق خطوات الحل.'],
+            project: 'دليل تشخيص لأكثر ١٠ أعطال شيوعاً.'
+          },
+          en: { name: '3. OS & Support', tag: 'CLI & Helpdesk', summary: 'Windows, Linux, macOS, mobile OS internals, and structured troubleshooting.',
+            do: ['Work from logs and reproducible symptoms.', 'Master core CLI tools.', 'Back up before risky changes.'],
+            dont: ['Paste untrusted shell commands.', 'Edit critical system state without rollback.'],
+            steps: ['Check storage, memory, processes, and DNS.', 'Isolate via safe mode or clean profile.', 'Record root cause and fix.'],
+            project: 'Publish a 10-issue troubleshooting playbook.'
+          }
+        },
+        {
+          id: 4, key: 'net',
+          ku: { name: '٤. Networking و Cloud', tag: 'TCP/IP & Cloud', summary: 'IP، Subnetting، DNS، Routing، VLAN، VPN، Firewall، و بناغەیێ Cloud.',
+            do: ['ب ping، traceroute، و DNS lookup دەست پێ بکە.', 'ب Principle of Least Privilege کار بکە.', 'نەخشەیێ تۆڕێ بکێشە.'],
+            dont: ['پۆرتێن کراوە بێی هۆکار نەهێلە.', 'کلیلیێن API و Cloud د کۆدی دا نەهێلە.'],
+            steps: ['پشکنینا Link و IP.', 'پشکنینا DNS و TLS.', 'تاقیکرنا Firewall و Routing.'],
+            project: 'دیزاینکرنا تۆڕەکا مالێ/ئۆفیسێ ب VLAN و DNS.'
+          },
+          ar: { name: '٤. الشبكات والسحابة', tag: 'TCP/IP و Cloud', summary: 'IP و DNS والتوجيه و VLAN و VPN والجدران النارية وأساسيات السحابة.',
+            do: ['ابدأ بفحص DNS والمسار.', 'طبّق أقل صلاحية.', 'ارسم مخطط الشبكة.'],
+            dont: ['لا تترك منافذ مكشوفة بلا سبب.', 'لا تضع المفاتيح السرية في الكود.'],
+            steps: ['تحقق من الطبقة الفيزيائية و IP.', 'تحقق من DNS و TLS.', 'راجع قواعد الجدار الناري.'],
+            project: 'تصميم شبكة منزلية أو مكتبية آمنة.'
+          },
+          en: { name: '4. Networking & Cloud', tag: 'TCP/IP & Cloud', summary: 'IP, DNS, routing, VLANs, VPNs, firewalls, and cloud primitives.',
+            do: ['Verify layer by layer from link to DNS.', 'Apply least privilege.', 'Diagram topologies.'],
+            dont: ['Expose admin ports publicly.', 'Commit secrets to repositories.'],
+            steps: ['Check interfaces and routes.', 'Validate DNS and TLS.', 'Audit firewall rules.'],
+            project: 'Architect a segmented home/lab network.'
+          }
+        },
+        {
+          id: 5, key: 'sw',
+          ku: { name: '٥. Software و Programming', tag: 'Code & Git', summary: 'Algorithms، Data Structures، Git، Clean Code، Testing، و Debugging.',
+            do: ['ب بچووکی دەست پێ بکە و Test بنڤیسە.', 'Commitـێن ڕوون و بچووک د Git دا بکە.', 'Edge cases بپشکنە.'],
+            dont: ['کۆدێ AI بێی تێگەهشتن بڵاڤ نەکە.', 'فایلێن سەرەکی بێی Branch نەگوهۆڕە.'],
+            steps: ['تێگەهشتنا Input/Output.', 'نڤیسینا فۆنکشنا سادە.', 'Refactoring و پشکنینا خەلەتییان.'],
+            project: 'ئاڤاکرنا CLI tool یان Libraryـەکا بچووک ب Test.'
+          },
+          ar: { name: '٥. البرمجة وهندسة البرمجيات', tag: 'Code و Git', summary: 'الخوارزميات وهياكل البيانات و Git والاختبار وتصحيح الأخطاء.',
+            do: ['ابدأ بنموذج صغير واكتب اختبارات.', 'اجعل commits واضحة.', 'اختبر الحالات الحدية.'],
+            dont: ['لا تنشر كوداً لا تفهمه.', 'لا تعدّل الفروع الحساسة مباشرة.'],
+            steps: ['حدّد المدخلات والمخرجات.', 'اكتب منطقاً واضحاً.', 'راجع الأداء والأخطاء.'],
+            project: 'بناء أداة سطر أوامر مع اختبارات.'
+          },
+          en: { name: '5. Software Engineering', tag: 'Code & Git', summary: 'Data structures, algorithms, Git workflows, testing, and debugging.',
+            do: ['Ship thin slices with tests.', 'Keep Git commits atomic.', 'Handle edge cases early.'],
+            dont: ['Merge AI code you cannot explain.', 'Skip error handling.'],
+            steps: ['Define contracts and types.', 'Implement core logic.', 'Profile, test, and refactor.'],
+            project: 'Build a tested CLI utility or reusable SDK.'
+          }
+        },
+        {
+          id: 6, key: 'fullstack',
+          ku: { name: '٦. Full-Stack Web & Mobile', tag: 'Web & Apps', summary: 'UI/UX، APIs، Databases، Auth، Caching، PWA، و Performance.',
+            do: ['Validation ل Server و Client هەردووکان بکە.', 'ب Mobile-first و Accessibility دیزاین بکە.', 'Pagination و Indexing بکار بینە.'],
+            dont: ['SQL/NoSQL queries بێی Parameter نەنڤیسە.', 'پاسوۆردان ب Plain text پاشەکەوت نەکە.'],
+            steps: ['دیزاینکرنا Schema و API.', 'ئاڤاکرنا UIـێ وەڵامدەر.', 'تاقیکرنا Load و Security.'],
+            project: 'ئەپلیکەیشینەکا Full-Stack یا PWA ب Auth و DB.'
+          },
+          ar: { name: '٦. تطوير الويب والموبايل المتكامل', tag: 'Full-Stack', summary: 'الواجهات و APIs وقواعد البيانات والمصادقة والتخزين المؤقت و PWA.',
+            do: ['تحقق من المدخلات في الخادم والعميل.', 'صمّم للأجهزة المحمولة أولاً.', 'استخدم الفهرسة والترقيم.'],
+            dont: ['لا تستخدم استعلامات غير آمنة.', 'لا تخزّن كلمات المرور كنص صريح.'],
+            steps: ['صمّم البيانات والواجهات.', 'ابنِ تجربة سريعة.', 'اختبر الأمان والأداء.'],
+            project: 'تطبيق PWA متكامل مع قاعدة بيانات.'
+          },
+          en: { name: '6. Full-Stack Web & Mobile', tag: 'Full-Stack', summary: 'Frontend, APIs, databases, auth, caching, PWAs, and observability.',
+            do: ['Validate on both client and server.', 'Design mobile-first.', 'Index hot queries.'],
+            dont: ['Concatenate untrusted SQL.', 'Store plaintext credentials.'],
+            steps: ['Model data and API contracts.', 'Build responsive UI.', 'Verify auth, latency, and errors.'],
+            project: 'Ship a PWA with auth, DB, and CI checks.'
+          }
+        },
+        {
+          id: 7, key: 'csai',
+          ku: { name: '٧. Computer Science و AI', tag: 'Systems & ML', summary: 'OS internals، Concurrency، Compilers، Distributed Systems، و Applied AI.',
+            do: ['ب Evaluation و Metrics بڕیارێ بدە.', 'Fallback و Guardrails بۆ AI دانێ.', 'Cost و Latency حساب بکە.'],
+            dont: ['بێی داتایێن ڕاستەقینە Modelـێ نەهەلسەنگینە.', 'دەرئەنجامێن AI وەک حەقیقەتا ڕەها وەرنەگرە.'],
+            steps: ['تێگەهشتنا Pipeline و Embeddings/Retrieval.', 'تاقیکرنا Latency.', 'چاڤدێرییا Hallucinations.'],
+            project: 'سیستەمەکێ گەڕان/شیکاری ب Evaluation.'
+          },
+          ar: { name: '٧. علوم الحاسوب والذكاء الاصطناعي', tag: 'Systems & AI', summary: 'الأنظمة الموزعة والتزامن والمترجمات وهندسة أنظمة الذكاء الاصطناعي.',
+            do: ['اعتمد على مقاييس تقييم واضحة.', 'أضف حدود أمان واحتياط.', 'راقب التكلفة والزمن.'],
+            dont: ['لا تطلق نموذجاً بلا اختبار.', 'لا تعامل مخرجات AI كحقيقة مطلقة.'],
+            steps: ['ابنِ خط معالجة واضحاً.', 'قِس الدقة والزمن.', 'أضف آليات تحقق.'],
+            project: 'نظام ذكي مع لوحة تقييم للأخطاء.'
+          },
+          en: { name: '7. Computer Science & AI', tag: 'Systems & AI', summary: 'Concurrency, compilers, distributed consensus, and applied ML/LLM systems.',
+            do: ['Benchmark with realistic datasets.', 'Add guardrails and fallbacks.', 'Track token cost and tail latency.'],
+            dont: ['Ship ungrounded AI outputs.', 'Ignore failure modes.'],
+            steps: ['Design deterministic pipelines.', 'Measure quality and latency.', 'Add human-in-the-loop checks.'],
+            project: 'Build an evaluated retrieval or analysis system.'
+          }
+        },
+        {
+          id: 8, key: 'secops',
+          ku: { name: '٨. Cybersecurity و DevOps', tag: 'SecOps', summary: 'Threat Modeling، Hardening، CI/CD، Containers، Incident Response.',
+            do: ['Patching، MFA، و Backups یێن تاقیکری بکە.', 'Runbooks بۆ Incident بنڤیسە.', 'Secrets ب Vault بپارێزە.'],
+            dont: ['ل سەر Production بێی Rollback پلان نەبە.', 'لۆگان بێی Retention و Access control نەهێلە.'],
+            steps: ['دیارکرنا Assets و Threats.', 'ئۆتۆماتیکرنا Build و Test.', 'تاقیکرنا Restore.'],
+            project: 'CI/CD Pipeline دگەل Secret Scan و Rollback.'
+          },
+          ar: { name: '٨. الأمن السيبراني و DevOps', tag: 'SecOps', summary: 'نمذجة التهديدات والتحصين و CI/CD والحاويات والاستجابة للحوادث.',
+            do: ['فعّل MFA واختبر النسخ الاحتياطي.', 'اكتب أدلة استجابة للحوادث.', 'أدِر الأسرار بأمان.'],
+            dont: ['لا تنشر في الإنتاج بلا خطة تراجع.', 'لا تهمل صلاحيات السجلات.'],
+            steps: ['حدّد الأصول والمخاطر.', 'أتمت الاختبار والنشر.', 'اختبر الاستعادة.'],
+            project: 'خط نشر CI/CD مع فحص أمني.'
+          },
+          en: { name: '8. Cybersecurity & DevOps', tag: 'SecOps', summary: 'Threat modeling, hardening, CI/CD, containers, and incident response.',
+            do: ['Enforce MFA and test restores.', 'Maintain incident runbooks.', 'Rotate secrets properly.'],
+            dont: ['Deploy without rollback paths.', 'Over-permission service accounts.'],
+            steps: ['Map trust boundaries.', 'Automate checks and builds.', 'Drill recovery scenarios.'],
+            project: 'Deliver a CI/CD pipeline with security gates.'
+          }
+        },
+        {
+          id: 9, key: 'prof',
+          ku: { name: '٩. پڕۆفیسۆری و ڕێبەری', tag: 'Architecture', summary: 'System Architecture، RFCs، Research، Mentorship، و Ethics.',
+            do: ['Trade-offs ب ڕوونی د ADR دا بنڤیسە.', 'تیمێ فێر بکە و Code Reviewـێ ڕێک بخە.', 'بەرژەوەندییا گشتی و ئیتیکێ بپارێزە.'],
+            dont: ['Over-engineering بێی پێدڤی نەکە.', 'ڕەخنەیێ کەسی د Review دا نەگرە.'],
+            steps: ['نڤیسینا Architecture Decision Record.', 'هەلسەنگاندنا Scale و Risk.', 'پێشکێشکرنا وانە یان Paper.'],
+            project: 'نەخشەیێ سیستەمەکێ جیهانی یێ فرە-زمان و بەرگەگر.'
+          },
+          ar: { name: '٩. مستوى البروفيسور والقيادة', tag: 'Architecture', summary: 'معمارية الأنظمة والبحث العلمي والإرشاد التقني والأخلاقيات.',
+            do: ['وثّق المفاضلات المعمارية.', 'درّب الفريق وراجع الكود بموضوعية.', 'التزم بالأخلاقيات التقنية.'],
+            dont: ['لا تبالغ في التعقيد بلا مبرر.', 'لا تجعل المراجعات شخصية.'],
+            steps: ['اكتب وثيقة قرار معماري.', 'حلّل المخاطر والتوسع.', 'شارك بحثاً أو محاضرة.'],
+            project: 'معمارية منصة عالمية متعددة اللغات.'
+          },
+          en: { name: '9. Professor & Principal Track', tag: 'Architecture', summary: 'Systems architecture, RFCs, research, mentorship, and engineering ethics.',
+            do: ['Document trade-offs in ADRs.', 'Mentor engineers with clear standards.', 'Prioritize safety and ethics.'],
+            dont: ['Over-architect simple problems.', 'Make reviews personal.'],
+            steps: ['Author an RFC/ADR.', 'Model scale, failure, and cost.', 'Publish a talk or technical paper.'],
+            project: 'Architect a resilient global multi-language platform.'
+          }
+        }
+      ];
+
+      const UI = {
+        ku: {
+          title: 'OmniIT Atlas',
+          sub: 'نەخشەیێ جیهانی یێ IT ژ 0 هەتا پڕۆفیسۆری — دەنگ + نڤیسین + Hardware + Software',
+          kProg: 'پێشڤەچوونا گشتی', kStages: 'هژمارا مەرحەلان', kRank: 'پلەیا نوکە',
+          complete: '✓ تەمامکرنا مەرحەلەیێ', completed: '✓ تەمام بوو',
+          tabGuide: 'ڕێبەر و چ بکە/نەکە', tabLab: 'هەنگاڤێن پراکتیکی', tabProj: 'پڕۆژەیێ دەرچوونێ',
+          doTitle: 'چ بکە (Best Practices)', dontTitle: 'چ نەکە (Pitfalls)',
+          play: '▶ گوێگرتن (دەنگ)', stop: '■ ڕاوەستان',
+          ranks: ['Starter', 'Technician', 'Builder', 'Architect', 'Professor']
+        },
+        ar: {
+          title: 'OmniIT Atlas',
+          sub: 'أطلس تقنية المعلومات من الصفر إلى البروفيسور — صوت + نص + هاردوير + برمجيات',
+          kProg: 'التقدم الكلي', kStages: 'عدد المراحل', kRank: 'المستوى الحالي',
+          complete: '✓ إكمال المرحلة', completed: '✓ مكتملة',
+          tabGuide: 'الدليل وافعل/لا تفعل', tabLab: 'الخطوات العملية', tabProj: 'مشروع التخرج',
+          doTitle: 'افعل (الممارسات الصحيحة)', dontTitle: 'لا تفعل (الأخطاء الشائعة)',
+          play: '▶ استماع (صوت)', stop: '■ إيقاف',
+          ranks: ['مبتدئ', 'فني', 'بنّاء', 'معماري', 'بروفيسور']
+        },
+        en: {
+          title: 'OmniIT Atlas',
+          sub: 'Global IT roadmap from 0 to Professor — audio + text + hardware + software',
+          kProg: 'Overall Progress', kStages: 'Stages', kRank: 'Current Rank',
+          complete: '✓ Mark Stage Complete', completed: '✓ Completed',
+          tabGuide: 'Guide & Do/Don’t', tabLab: 'Hands-on Steps', tabProj: 'Capstone Project',
+          doTitle: 'Do (Best Practices)', dontTitle: 'Don’t (Common Traps)',
+          play: '▶ Listen (Audio)', stop: '■ Stop',
+          ranks: ['Starter', 'Technician', 'Builder', 'Architect', 'Professor']
+        }
+      };
+
+      const STORAGE_KEY = 'omni_it_atlas_done_v1';
+      let done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+      let lang = 'ku';
+      let activeId = 1;
+      let activeTab = 'guide';
+
+      const $ = (id) => document.getElementById(id);
+
+      function saveDone() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+
+      function speakText(text) {
+        stopSpeech();
+        if (!('speechSynthesis' in window)) return;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-US' : 'ckb-IQ';
+        window.speechSynthesis.speak(u);
+      }
+
+      function getRank(pct) {
+        const r = UI[lang].ranks;
+        if (pct >= 100) return r[4];
+        if (pct >= 75) return r[3];
+        if (pct >= 45) return r[2];
+        if (pct >= 20) return r[1];
+        return r[0];
+      }
+
+      function render() {
+        const u = UI[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+
+        $('tTitle').textContent = u.title;
+        $('tSub').textContent = u.sub;
+        $('kProg').textContent = u.kProg;
+        $('kStages').textContent = u.kStages;
+        $('kRank').textContent = u.kRank;
+
+        const pct = Math.round((done.size / STAGES.length) * 100);
+        $('vProg').textContent = pct + '%';
+        $('barProg').style.width = pct + '%';
+        $('vStages').textContent = String(STAGES.length);
+        $('vRank').textContent = getRank(pct);
+
+        const isDone = done.has(activeId);
+        $('btnComplete').textContent = isDone ? u.completed : u.complete;
+
+        const list = $('stageList');
+        list.innerHTML = '';
+        for (const s of STAGES) {
+          const c = s[lang];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stage-btn' + (s.id === activeId ? ' active' : '');
+          btn.innerHTML = `<strong>${c.name}</strong><small>${c.tag} ${done.has(s.id) ? '• ✓' : ''}</small>`;
+          btn.addEventListener('click', () => { activeId = s.id; stopSpeech(); render(); });
+          list.appendChild(btn);
+        }
+
+        const stage = STAGES.find((x) => x.id === activeId) || STAGES[0];
+        const c = stage[lang];
+        const pane = $('detailPane');
+
+        let bodyHtml = '';
+        if (activeTab === 'guide') {
+          bodyHtml = `
+            <div class="box">${c.summary}</div>
+            <div class="two-col">
+              <div class="box do-box"><h3>${u.doTitle}</h3><ul>${c.do.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+              <div class="box dont-box"><h3>${u.dontTitle}</h3><ul>${c.dont.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+            </div>
+          `;
+        } else if (activeTab === 'lab') {
+          bodyHtml = c.steps.map((st, i) => `
+            <div class="step-item"><div class="step-num">${i + 1}</div><div>${st}</div></div>
+          `).join('');
+        } else {
+          bodyHtml = `<div class="box"><strong>${u.tabProj}:</strong><p style="margin:8px 0 0">${c.project}</p></div>`;
+        }
+
+        pane.innerHTML = `
+          <span class="badge">${c.tag}</span>
+          <h2 style="margin:8px 0 10px">${c.name}</h2>
+          <div class="audio-row">
+            <button type="button" class="primary" id="btnPlay">${u.play}</button>
+            <button type="button" id="btnStop">${u.stop}</button>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab-btn ${activeTab === 'guide' ? 'active' : ''}" data-t="guide">${u.tabGuide}</button>
+            <button type="button" class="tab-btn ${activeTab === 'lab' ? 'active' : ''}" data-t="lab">${u.tabLab}</button>
+            <button type="button" class="tab-btn ${activeTab === 'proj' ? 'active' : ''}" data-t="proj">${u.tabProj}</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        $('btnPlay').addEventListener('click', () => speakText(`${c.name}. ${c.summary}`));
+        $('btnStop').addEventListener('click', stopSpeech);
+        pane.querySelectorAll('.tab-btn').forEach((b) => {
+          b.addEventListener('click', () => { activeTab = b.getAttribute('data-t'); render(); });
+        });
+      }
+
+      $('langSelect').addEventListener('change', (e) => { lang = e.target.value; stopSpeech(); render(); });
+      $('btnComplete').addEventListener('click', () => {
+        if (done.has(activeId)) done.delete(activeId);
+        else done.add(activeId);
+        saveDone();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
