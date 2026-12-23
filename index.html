@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OmniIT Atlas — AI Course Video Studio</title>
+  <title>OmniIT Atlas — 12 Courses to Professor</title>
   <style>
     :root {
-      --bg: #050914;
-      --panel: #0c1528;
-      --panel-2: #12203b;
-      --border: rgba(125, 196, 255, 0.22);
+      --bg: #040812;
+      --panel: rgba(11, 20, 38, 0.88);
+      --panel-2: rgba(18, 33, 61, 0.86);
+      --border: rgba(125, 196, 255, 0.24);
       --text: #eef5ff;
       --muted: #9eb4cf;
       --accent: #38bdf8;
@@ -20,15 +20,31 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #102445 0%, var(--bg) 60%);
+      background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 16px 14px 56px; }
+    #itBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
     header {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
       padding: 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
     h1 { margin: 0; font-size: 23px; font-weight: 800; }
     .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
@@ -38,21 +54,31 @@
       border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 600;
     }
     button { cursor: pointer; }
-    button.primary { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #fff; }
-    button.ok { background: rgba(52, 211, 153, 0.2); border-color: var(--ok); color: #fff; }
-    .layout { margin-top: 14px; display: grid; grid-template-columns: 330px 1fr; gap: 14px; }
-    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+    button.primary { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); color: #fff; }
+    button.ok { background: rgba(52, 211, 153, 0.22); border-color: var(--ok); color: #fff; }
+    .layout { margin-top: 14px; display: grid; grid-template-columns: 340px 1fr; gap: 14px; }
+    @media (max-width: 940px) { .layout { grid-template-columns: 1fr; } }
     .sidebar {
       padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 8px; max-height: 78dvh; overflow: auto;
+      backdrop-filter: blur(10px);
     }
+    .prog-box {
+      padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--muted);
+    }
+    .prog-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 6px; }
+    .prog-bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--ok)); }
     .course-btn {
-      text-align: start; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03);
+      text-align: start; padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,0.03);
       border: 1px solid transparent; display: flex; flex-direction: column; gap: 3px;
     }
-    .course-btn.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); }
+    .course-btn.active { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); }
     .course-btn small { color: var(--muted); font-size: 11px; }
-    .studio { padding: 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); }
+    .studio {
+      padding: 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
     .video-box {
       position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
       background: #040812;
@@ -60,7 +86,7 @@
     .video-box canvas, .video-box video { width: 100%; height: 320px; display: block; object-fit: cover; }
     .caption-bar {
       position: absolute; inset-inline: 12px; bottom: 12px; z-index: 3;
-      padding: 10px 14px; border-radius: 12px; background: rgba(4, 10, 22, 0.86);
+      padding: 10px 14px; border-radius: 12px; background: rgba(4, 10, 22, 0.88);
       border: 1px solid rgba(125, 196, 255, 0.28); font-size: 14px; line-height: 1.5; text-align: center;
     }
     .timeline {
@@ -81,6 +107,8 @@
   </style>
 </head>
 <body>
+  <canvas id="itBgCanvas"></canvas>
+
   <div class="wrap">
     <header>
       <div>
@@ -105,11 +133,16 @@
           <option value="1" selected>1.0x</option>
           <option value="1.15">1.15x</option>
         </select>
+        <button type="button" class="ok" id="btnDone"></button>
       </div>
     </header>
 
     <div class="layout">
       <aside class="sidebar">
+        <div class="prog-box">
+          <div id="progLabel"></div>
+          <div class="prog-bar"><i id="progFill"></i></div>
+        </div>
         <input type="search" id="searchInput" />
         <div id="courseList"></div>
       </aside>
@@ -130,7 +163,7 @@
           <button type="button" id="btnStop"></button>
           <button type="button" id="btnPrev"></button>
           <button type="button" id="btnNext"></button>
-          <button type="button" class="ok" id="btnRecord"></button>
+          <button type="button" id="btnRecord"></button>
           <button type="button" id="btnMp4Mode"></button>
         </div>
 
@@ -149,141 +182,113 @@
     (() => {
       'use strict';
 
+      // IT Circuit / Node Background
+      (() => {
+        const c = document.getElementById('itBgCanvas');
+        const ctx = c.getContext('2d');
+        const nodes = Array.from({ length: 42 }, () => ({
+          x: Math.random(), y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.0004,
+          vy: (Math.random() - 0.5) * 0.0004
+        }));
+        const draw = () => {
+          const w = (c.width = window.innerWidth || 1200);
+          const h = (c.height = window.innerHeight || 800);
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.15, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+          g.addColorStop(0, '#0f2547');
+          g.addColorStop(0.55, '#071122');
+          g.addColorStop(1, '#040812');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x = (a.x + a.vx + 1) % 1;
+            a.y = (a.y + a.vy + 1) % 1;
+            const ax = a.x * w, ay = a.y * h;
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const bx = b.x * w, by = b.y * h;
+              const d = Math.hypot(ax - bx, ay - by);
+              if (d < 140) {
+                ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 140) * 0.18})`;
+                ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+              }
+            }
+            ctx.fillStyle = 'rgba(52, 211, 153, 0.55)';
+            ctx.beginPath(); ctx.arc(ax, ay, 2, 0, Math.PI * 2); ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        };
+        draw();
+      })();
+
       const LANGS = {
         'ku-badini': {
           dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی بادینی',
-          title: 'OmniIT Atlas — ستۆدیۆیا ڤیدیۆیا AI',
-          sub: 'هەر کۆرسەک ب ڤیدیۆیا AI یا تەمام، دەنگ، و نڤیسین ژ دەستپێکێ هەتا دوماهیێ',
+          title: 'OmniIT Atlas — ١٢ کۆرس هەتا پڕۆفیسۆری',
+          sub: 'ڤیدیۆیا AI + دەنگ + نڤیسین ژ 0 هەتا پڕۆفیسۆرێ IT، Full-Stack، CS، و ڤەکرنا ئامیران',
           search: 'ل کۆرسەکی بگەڕێ...', playAll: '▶ دەستپێکرنا ڤیدیۆیا AI', stop: '■ ڕاوەستان',
           prev: '⏮ دیمەنێ پێشتر', next: '⏭ دیمەنێ پاشتر', record: '⏺ تۆمارکرنا WebM',
           mp4Mode: '🎬 دۆخێ MP4ـێ دەرڤە', doTitle: 'چ بکە', dontTitle: 'چ نەکە',
+          markDone: '✓ تەمامکرنا کۆرسی', isDone: '✓ تەمام بوو',
           scenePrefix: 'دیمەن', ready: 'ئامادەیە بۆ ڤیدیۆیا AI.', playing: 'ڤیدیۆ و دەنگێ AI کار دکەن...'
         },
         'ku-sorani': {
           dir: 'rtl', speech: 'ckb-IQ', name: 'کوردی سۆرانی',
-          title: 'OmniIT Atlas — ستۆدیۆی ڤیدیۆی AI',
-          sub: 'هەر کۆرسێک بە ڤیدیۆی AIـی تەواو، دەنگ، و نووسین لە سەرەتا تا کۆتایی',
+          title: 'OmniIT Atlas — ١٢ کۆرس تا پڕۆفیسۆر',
+          sub: 'ڤیدیۆی AI + دەنگ + نووسین لە ٠ تا پڕۆفیسۆری IT، Full-Stack، CS، و چاکسازی',
           search: 'گەڕان بۆ کۆرس...', playAll: '▶ دەستپێکردنی ڤیدیۆی AI', stop: '■ وەستان',
           prev: '⏮ دیمەنی پێشوو', next: '⏭ دیمەنی دواتر', record: '⏺ تۆمارکردنی WebM',
           mp4Mode: '🎬 دۆخی MP4ـی دەرەکی', doTitle: 'بیکە', dontTitle: 'مەیکە',
+          markDone: '✓ تەواوکردنی کۆرس', isDone: '✓ تەواو بوو',
           scenePrefix: 'دیمەن', ready: 'ئامادەیە بۆ ڤیدیۆی AI.', playing: 'ڤیدیۆ و دەنگی AI کار دەکەن...'
         },
-        en: {
-          dir: 'ltr', speech: 'en-US', name: 'English',
-          title: 'OmniIT Atlas — AI Course Video Studio',
-          sub: 'Complete AI video courses with synchronized narration, scenes, and captions',
-          search: 'Search courses...', playAll: '▶ Play Full AI Video', stop: '■ Stop',
-          prev: '⏮ Prev Scene', next: '⏭ Next Scene', record: '⏺ Record WebM',
-          mp4Mode: '🎬 External MP4 Mode', doTitle: 'Do', dontTitle: 'Don’t',
-          scenePrefix: 'Scene', ready: 'Ready for AI course video.', playing: 'AI video & voice playing...'
-        },
-        ar: {
-          dir: 'rtl', speech: 'ar-SA', name: 'العربية',
-          title: 'OmniIT Atlas — استوديو فيديو AI',
-          sub: 'كل كورس بفيديو AI متكامل مع صوت متزامن ونصوص من البداية للنهاية',
-          search: 'ابحث عن كورس...', playAll: '▶ تشغيل فيديو AI', stop: '■ إيقاف',
-          prev: '⏮ السابق', next: '⏭ التالي', record: '⏺ تسجيل WebM',
-          mp4Mode: '🎬 وضع MP4 خارجي', doTitle: 'افعل', dontTitle: 'لا تفعل',
-          scenePrefix: 'مشهد', ready: 'جاهز لتشغيل فيديو AI.', playing: 'جاري تشغيل الفيديو والصوت...'
-        },
-        tr: { dir: 'ltr', speech: 'tr-TR', name: 'Türkçe', title: 'OmniIT Atlas — AI Video Stüdyosu', sub: 'Baştan sona senkron sesli ve altyazılı AI kurs videoları', search: 'Kurs ara...', playAll: '▶ AI Videoyu Başlat', stop: '■ Durdur', prev: '⏮ Önceki', next: '⏭ Sonraki', record: '⏺ WebM Kaydet', mp4Mode: '🎬 Harici MP4', doTitle: 'Yap', dontTitle: 'Yapma', scenePrefix: 'Sahne', ready: 'Hazır.', playing: 'Oynatılıyor...' },
-        fa: { dir: 'rtl', speech: 'fa-IR', name: 'فارسی', title: 'OmniIT Atlas — استودیو ویدیو AI', sub: 'دوره‌های کامل با ویدیو، صدا و زیرنویس هوش مصنوعی', search: 'جستجوی دوره...', playAll: '▶ پخش ویدیو AI', stop: '■ توقف', prev: '⏮ قبلی', next: '⏭ بعدی', record: '⏺ ضبط WebM', mp4Mode: '🎬 حالت MP4', doTitle: 'انجام بده', dontTitle: 'انجام نده', scenePrefix: 'صحنه', ready: 'آماده.', playing: 'در حال پخش...' },
-        fr: { dir: 'ltr', speech: 'fr-FR', name: 'Français', title: 'OmniIT Atlas — Studio Vidéo IA', sub: 'Cours complets en vidéo IA avec voix et sous-titres', search: 'Rechercher...', playAll: '▶ Lancer Vidéo IA', stop: '■ Stop', prev: '⏮ Préc.', next: '⏭ Suiv.', record: '⏺ Enregistrer WebM', mp4Mode: '🎬 Mode MP4', doTitle: 'À faire', dontTitle: 'À éviter', scenePrefix: 'Scène', ready: 'Prêt.', playing: 'Lecture...' },
-        de: { dir: 'ltr', speech: 'de-DE', name: 'Deutsch', title: 'OmniIT Atlas — KI-Videostudio', sub: 'Vollständige KI-Kursvideos mit Sprache und Untertiteln', search: 'Kurs suchen...', playAll: '▶ KI-Video starten', stop: '■ Stopp', prev: '⏮ Zurück', next: '⏭ Weiter', record: '⏺ WebM aufnehmen', mp4Mode: '🎬 MP4-Modus', doTitle: 'Machen', dontTitle: 'Vermeiden', scenePrefix: 'Szene', ready: 'Bereit.', playing: 'Läuft...' },
-        es: { dir: 'ltr', speech: 'es-ES', name: 'Español', title: 'OmniIT Atlas — Estudio Video IA', sub: 'Cursos completos en video IA con voz y subtítulos', search: 'Buscar curso...', playAll: '▶ Reproducir Video IA', stop: '■ Detener', prev: '⏮ Anterior', next: '⏭ Siguiente', record: '⏺ Grabar WebM', mp4Mode: '🎬 Modo MP4', doTitle: 'Hacer', dontTitle: 'Evitar', scenePrefix: 'Escena', ready: 'Listo.', playing: 'Reproduciendo...' },
-        ja: { dir: 'ltr', speech: 'ja-JP', name: '日本語', title: 'OmniIT Atlas — AI動画スタジオ', sub: '音声・字幕付きの完全AI講座ビデオ', search: '講座を検索...', playAll: '▶ AI動画を再生', stop: '■ 停止', prev: '⏮ 前へ', next: '⏭ 次へ', record: '⏺ WebM録画', mp4Mode: '🎬 外部MP4', doTitle: '推奨', dontTitle: '禁止', scenePrefix: 'シーン', ready: '準備完了', playing: '再生中...' }
+        en: { dir: 'ltr', speech: 'en-US', name: 'English', title: 'OmniIT Atlas — 12 Courses to Professor', sub: 'AI video, voice & captions from 0 to Professor across IT, CS, Full-Stack & Repair', search: 'Search 12 courses...', playAll: '▶ Play AI Video', stop: '■ Stop', prev: '⏮ Prev', next: '⏭ Next', record: '⏺ Record WebM', mp4Mode: '🎬 MP4 Mode', doTitle: 'Do', dontTitle: 'Don’t', markDone: '✓ Complete Course', isDone: '✓ Completed', scenePrefix: 'Scene', ready: 'Ready.', playing: 'Playing AI course...' },
+        ar: { dir: 'rtl', speech: 'ar-SA', name: 'العربية', title: 'OmniIT Atlas — ١٢ كورساً إلى البروفيسور', sub: 'فيديو وصوت AI من الصفر إلى البروفيسور في IT والبرمجة والهاردوير', search: 'ابحث عن كورس...', playAll: '▶ تشغيل AI', stop: '■ إيقاف', prev: '⏮ السابق', next: '⏭ التالي', record: '⏺ تسجيل WebM', mp4Mode: '🎬 وضع MP4', doTitle: 'افعل', dontTitle: 'لا تفعل', markDone: '✓ إكمال الكورس', isDone: '✓ مكتمل', scenePrefix: 'مشهد', ready: 'جاهز.', playing: 'جاري التشغيل...' },
+        tr: { dir: 'ltr', speech: 'tr-TR', name: 'Türkçe', title: 'OmniIT Atlas — Profesörlüğe 12 Kurs', sub: '0’dan Profesörlüğe AI video, ses ve altyazı', search: 'Kurs ara...', playAll: '▶ Başlat', stop: '■ Durdur', prev: '⏮ Önceki', next: '⏭ Sonraki', record: '⏺ WebM', mp4Mode: '🎬 MP4', doTitle: 'Yap', dontTitle: 'Yapma', markDone: '✓ Tamamla', isDone: '✓ Tamamlandı', scenePrefix: 'Sahne', ready: 'Hazır.', playing: 'Oynatılıyor...' },
+        fa: { dir: 'rtl', speech: 'fa-IR', name: 'فارسی', title: 'OmniIT Atlas — ۱۲ دوره تا پروفسور', sub: 'ویدیو و صدای AI از صفر تا پروفسور IT', search: 'جستجو...', playAll: '▶ پخش', stop: '■ توقف', prev: '⏮ قبلی', next: '⏭ بعدی', record: '⏺ WebM', mp4Mode: '🎬 MP4', doTitle: 'انجام بده', dontTitle: 'انجام نده', markDone: '✓ تکمیل', isDone: '✓ تکمیل شد', scenePrefix: 'صحنه', ready: 'آماده.', playing: 'در حال پخش...' },
+        fr: { dir: 'ltr', speech: 'fr-FR', name: 'Français', title: 'OmniIT Atlas — 12 Cours vers Professeur', sub: 'Vidéo et voix IA de 0 à Professeur IT', search: 'Rechercher...', playAll: '▶ Lancer', stop: '■ Stop', prev: '⏮ Préc.', next: '⏭ Suiv.', record: '⏺ WebM', mp4Mode: '🎬 MP4', doTitle: 'À faire', dontTitle: 'À éviter', markDone: '✓ Valider', isDone: '✓ Validé', scenePrefix: 'Scène', ready: 'Prêt.', playing: 'Lecture...' },
+        de: { dir: 'ltr', speech: 'de-DE', name: 'Deutsch', title: 'OmniIT Atlas — 12 Kurse zum Professor', sub: 'KI-Video & Stimme von 0 bis Professor', search: 'Suchen...', playAll: '▶ Start', stop: '■ Stopp', prev: '⏮ Zurück', next: '⏭ Weiter', record: '⏺ WebM', mp4Mode: '🎬 MP4', doTitle: 'Machen', dontTitle: 'Vermeiden', markDone: '✓ Abschließen', isDone: '✓ Erledigt', scenePrefix: 'Szene', ready: 'Bereit.', playing: 'Läuft...' },
+        es: { dir: 'ltr', speech: 'es-ES', name: 'Español', title: 'OmniIT Atlas — 12 Cursos a Profesor', sub: 'Video y voz IA de 0 a Profesor IT', search: 'Buscar...', playAll: '▶ Reproducir', stop: '■ Detener', prev: '⏮ Ant.', next: '⏭ Sig.', record: '⏺ WebM', mp4Mode: '🎬 MP4', doTitle: 'Hacer', dontTitle: 'Evitar', markDone: '✓ Completar', isDone: '✓ Listo', scenePrefix: 'Escena', ready: 'Listo.', playing: 'Reproduciendo...' },
+        ja: { dir: 'ltr', speech: 'ja-JP', name: '日本語', title: 'OmniIT Atlas — 教授への12講座', sub: '0から教授までのAI動画・音声・字幕', search: '検索...', playAll: '▶ 再生', stop: '■ 停止', prev: '⏮ 前へ', next: '⏭ 次へ', record: '⏺ WebM', mp4Mode: '🎬 MP4', doTitle: '推奨', dontTitle: '禁止', markDone: '✓ 完了', isDone: '✓ 完了', scenePrefix: 'シーン', ready: '準備完了', playing: '再生中...' }
       };
 
-      const COURSES = [
-        {
-          id: 'it-0-prof', track: '0 → Professor',
-          title: {
-            'ku-badini': 'کۆرسێ ١: ژ 0 هەتا پڕۆفیسۆرێ IT',
-            'ku-sorani': 'کۆرسی ١: لە ٠ تا پڕۆفیسۆری IT',
-            en: 'Course 1: Zero to IT Professor',
-            ar: 'الكورس ١: من الصفر إلى بروفيسور IT'
-          },
-          scenes: [
-            { label: 'Intro', text: {
-              'ku-badini': 'بخێر هاتی بۆ کۆرسێ ژ 0 هەتا پڕۆفیسۆرێ IT. ئەم دێ ژ بناغەیێ داتایان دەست پێ کەین و بگەهینە دیزاینا سیستەمان.',
-              'ku-sorani': 'بەخێربێیت بۆ کۆرسی لە ٠ تا پڕۆفیسۆری IT. لە بنەماوە دەست پێ دەکەین تا دیزاینی سیستەمە گەورەکان.',
-              en: 'Welcome to Zero to IT Professor. We start from fundamentals and progress to distributed architecture.',
-              ar: 'أهلاً بك في كورس من الصفر إلى البروفيسور في تقنية المعلومات.'
-            }},
-            { label: 'How It Works', text: {
-              'ku-badini': 'چاوا کار دکەت؟ هەر قۆناغەکێ ب پراکتیکی چێکە، پڕۆژەیەکێ بچووک چێکە، و پشتی تەمامکرنێ بچۆ قۆناغا پاشتر.',
-              'ku-sorani': 'چۆن کار دەکات؟ هەر قۆناغێک بە پراکتیک تاقی بکەرەوە و پڕۆژەیەکی بچووک دروست بکە.',
-              en: 'How it works: master one layer at a time, build a small project, then unlock the next tier.',
-              ar: 'كيف يعمل: أتقن طبقة واحدة ثم ابنِ مشروعاً صغيراً قبل الانتقال للتالية.'
-            }},
-            { label: 'Usage & Mastery', text: {
-              'ku-badini': 'بۆ بکارئینانا ڕاستەقینە: لۆگان بخوێنە، Test بنڤیسە، و بەریا گوهۆڕینا سیستەمان هەردەم Backup چێکە.',
-              'ku-sorani': 'بۆ بەکارهێنانی ڕاستەقینە: لۆگەکان بخوێنەرەوە، تاقیکردنەوە بنووسە، و هەمیشە باکئەپ بگرە.',
-              en: 'In practice: read logs, write tests, and keep rollbacks before touching production.',
-              ar: 'في الاستخدام الفعلي: اقرأ السجلات واكتب الاختبارات واحتفظ بنسخة احتياطية.'
-            }}
-          ],
-          do: ['ب هەنگاڤان برۆ پێش.', 'هەر وانەیەکێ ب پراکتیکی تاقی بکە.'],
-          dont: ['بێی تێگەهشتن کۆدی کۆپی نەکە.', 'چەند کۆرسان پێکڤە نەهێلە.']
-        },
-        {
-          id: 'mobile-teardown', track: 'Hardware',
-          title: {
-            'ku-badini': 'کۆرسێ ٢: ڤەکرنا مۆبایل و لابتۆپی ب سەلامەتی',
-            'ku-sorani': 'کۆرسی ٢: کردنەوەی مۆبایل و لاپتۆپ بە سەلامەتی',
-            en: 'Course 2: Safe Mobile & Laptop Teardown',
-            ar: 'الكورس ٢: فك الموبايل واللابتوب بأمان'
-          },
-          scenes: [
-            { label: 'Prep', text: {
-              'ku-badini': 'بەریا ڤەکرنا مۆبایلێ یان لابتۆپی، ئامیرێ بکوژینە، SIM دەربینە، و بڕغییان ب ڕێزبەندی دانێ.',
-              'ku-sorani': 'پێش کردنەوەی مۆبایل یان لاپتۆپ، بیکوژێنەرەوە و برغییەکان بە ڕێکخراوی دابنێ.',
-              en: 'Before opening any phone or laptop, power it off, eject SIM trays, and map screw lengths.',
-              ar: 'قبل فتح الهاتف أو اللابتوب، أطفئ الجهاز وأخرج الشريحة ورتب البراغي.'
-            }},
-            { label: 'Open & Battery', text: {
-              'ku-badini': 'ب گەرمییەکا کێم و ئامیرێ پلاستیکی دەست پێ بکە، و ئێکسەر فلاتا باتریێ جودا بکە.',
-              'ku-sorani': 'بە گەرمی کەم و ئامرازی پلاستیکی دەست پێ بکە و یەکەم جار فلاتی باتری لێبکەرەوە.',
-              en: 'Use controlled heat and plastic spudgers, then disconnect the battery flex first.',
-              ar: 'استخدم حرارة خفيفة وأدوات بلاستيكية ثم افصل موصل البطارية أولاً.'
-            }},
-            { label: 'Test & Seal', text: {
-              'ku-badini': 'بەریا گرتنا دوماهیێ، شاشە و چارج و دەنگی تاقی بکە؛ پاشی ب ڕێکی ببەستە.',
-              'ku-sorani': 'پێش داخستنی کۆتایی، شاشە و شەحن و دەنگ تاقی بکەرەوە و پاشان دایبخە.',
-              en: 'Test display, charging, and audio before applying final adhesive and sealing.',
-              ar: 'اختبر الشاشة والشحن والصوت قبل الإغلاق النهائي.'
-            }}
-          ],
-          do: ['بەریا هەر کارەکی باتریێ ببڕە.', 'وێنەیێ هەر فلاتەکێ بگرە.'],
-          dont: ['ب ئامیرێ ئاسنی باتریێ نەهەلکێشە.', 'فلاتێن ZIF ب زۆری ڕانەکێشە.']
-        },
-        {
-          id: 'fullstack-cs', track: 'Full-Stack & CS',
-          title: {
-            'ku-badini': 'کۆرسێ ٣: Full-Stack، Software، و Computer Science',
-            'ku-sorani': 'کۆرسی ٣: Full-Stack، Software، و Computer Science',
-            en: 'Course 3: Full-Stack, Software & CS',
-            ar: 'الكورس ٣: Full-Stack وهندسة البرمجيات وعلوم الحاسوب'
-          },
-          scenes: [
-            { label: 'Architecture', text: {
-              'ku-badini': 'سیستەمێ Full-Stack ژ UI، API، Database، و Auth پێک دهێت؛ هەر تەبەقەک دڤێت ب ڕوونی بهێتە جوداکرن.',
-              'ku-sorani': 'سیستەمی Full-Stack لە UI، API، Database، و Auth پێکدێت بە جیاوازی ڕوون.',
-              en: 'Full-stack systems separate UI, APIs, databases, and auth with clear contracts.',
-              ar: 'تتكون أنظمة Full-Stack من الواجهة و API وقاعدة البيانات والمصادقة.'
-            }},
-            { label: 'CS & AI', text: {
-              'ku-badini': 'د Computer Science و AI دا، پیچەکییا کاتی (Complexity)، Indexing، و Evaluation ژ هەمی تشتان گرنگترن.',
-              'ku-sorani': 'لە Computer Science و AI، خێرایی، ئیندێکس، و هەڵسەنگاندن زۆر گرنگن.',
-              en: 'In CS and AI, algorithmic complexity, indexing, and evaluation govern real reliability.',
-              ar: 'في علوم الحاسوب والذكاء الاصطناعي، التعقيد والفهرسة والتقييم هي الأساس.'
-            }}
-          ],
-          do: ['Validation ل Server و Client بکە.', 'لۆگ و Metrics دانێ.'],
-          dont: ['پاسوۆردان ب Plain text نەپارێزە.', 'دەرئەنجامێن AI بێی پشکنین بڵاڤ نەکە.']
-        }
+      const COURSE_SPECS = [
+        ['c01', '0 → IT', '01 • Zero to IT Literacy', 'Binary, hex, filesystems, and IT career paths.', 'دەستپێکا IT: باینەری، فایل سیستەم، و هەلبژارتنا ڕێکا دروست.'],
+        ['c02', 'Hardware', '02 • PC & Laptop Teardown', 'Safe opening, ESD grounding, thermal paste, SSD & RAM.', 'ڤەکرنا کۆمپیۆتەر و لابتۆپی: ESD، مەعجونا گەرمی، و بڕغییان.'],
+        ['c03', 'Mobile Repair', '03 • Smartphone Disassembly', 'Heat control, battery flex safety, display swap & sealing.', 'ڤەکرنا مۆبایلێ: گەرمییا کۆنترۆلکری، فلاتا باتریێ، و تاقیکرنا شاشەیێ.'],
+        ['c04', 'OS & Support', '04 • Linux, Windows & Helpdesk', 'CLI pipelines, logs, recovery modes, and root-cause fixes.', 'سیستەمێن کارپێکرنێ: Linux CLI، لۆگ، و چارەسەرکرنا کێشەیان.'],
+        ['c05', 'Networking', '05 • Networks, DNS & VPN', 'Subnetting, routing, VLANs, TLS, and firewall audits.', 'تۆڕ و ئینتەرنێت: IP، DNS، VLAN، VPN، و پاراستنا پۆرتان.'],
+        ['c06', 'Programming', '06 • Algorithms & Clean Code', 'Data structures, complexity, Git workflows, and testing.', 'پرۆگرامسازی: Data Structures، Git، Testing، و کۆدێ پاقژ.'],
+        ['c07', 'Frontend', '07 • Modern Web & UI/UX', 'Semantic HTML, CSS layouts, RTL/LTR, accessibility & PWA.', 'دیزاین و Frontend: وێبسایتێن خێرا، RTL/LTR، و PWA.'],
+        ['c08', 'Backend', '08 • APIs, Databases & Auth', 'REST/GraphQL, SQL indexing, caching, and rate limits.', 'Backend و داتابەیس: API، SQL Indexing، Auth، و Caching.'],
+        ['c09', 'Full-Stack', '09 • Full-Stack & Mobile Apps', 'End-to-end architecture, state sync, offline queues & CI.', 'Full-Stack و ئەپ: بەستنا Frontend و Backend و Offline Sync.'],
+        ['c10', 'Cloud & DevOps', '10 • Cloud, Containers & CI/CD', 'Immutable builds, observability, rollbacks & cost control.', 'Cloud و DevOps: Containers، CI/CD، Monitoring، و Rollback.'],
+        ['c11', 'Security & AI', '11 • Cybersecurity & AI Systems', 'Threat modeling, RAG evaluation, guardrails & latency.', 'سکیوریتی و AI: Threat Modeling، Evaluation، و Guardrails.'],
+        ['c12', 'Professor', '12 • Principal & Professor Track', 'Distributed systems, ADRs, research papers & mentorship.', 'پڕۆفیسۆری: Distributed Systems، ADRs، Research، و ڕێبەری.']
       ];
 
+      const COURSES = COURSE_SPECS.map(([id, track, title, enDesc, kuDesc]) => ({
+        id,
+        track,
+        title: { 'ku-badini': `کۆرسێ ${title}`, 'ku-sorani': `کۆرسی ${title}`, en: title, ar: `كورس ${title}` },
+        scenes: [
+          { label: 'Concept', text: { 'ku-badini': `${kuDesc} د ڤی دیمەنی دا بنەمایێ سەرەکی فێر دبی.`, 'ku-sorani': `${kuDesc} لەم دیمەنەدا بنەمای سەرەکی فێر دەبیت.`, en: `${enDesc} Scene 1 introduces the core mental model.`, ar: `${enDesc} يبدأ المشهد الأول بالمفهوم الأساسي.` } },
+          { label: 'Practice', text: { 'ku-badini': 'بۆ بکارئینانا ڕاستەقینە: هەنگاڤ ب هەنگاڤ تاقی بکە و لۆگان بپشکنە.', 'ku-sorani': 'بۆ بەکارهێنانی ڕاستەقینە: هەنگاو بە هەنگاو تاقی بکەرەوە.', en: 'In practice: execute step by step, verify logs, and test edge cases.', ar: 'عملياً: نفّذ خطوة بخطوة وتحقق من السجلات.' } },
+          { label: 'Mastery', text: { 'ku-badini': 'بۆ گەهشتنە ئاستێ پڕۆفیسۆری: پڕۆژەیەکێ بچووک چێکە و ب پارێزە.', 'ku-sorani': 'بۆ گەیشتن بە ئاستی پڕۆفیسۆر: پڕۆژەیەکی بچووک دروست بکە.', en: 'To reach professor mastery: ship a small project and document trade-offs.', ar: 'للوصول لمستوى البروفيسور: ابنِ مشروعاً ووثّق القرارات.' } }
+        ],
+        do: ['هەر کۆرسەکێ ب پراکتیکی چێکە.', 'بەریا گوهۆڕینێ Backup بگرە.'],
+        dont: ['کۆدی بێی تێگەهشتن بڵاڤ نەکە.', 'پشکنینا سەلامەتیێ نەهێلە.']
+      }));
+
+      const STORAGE_KEY = 'omni_12_courses_done_v1';
+      let done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
       let lang = 'ku-badini';
       let courseId = COURSES[0].id;
       let sceneIdx = 0;
@@ -295,26 +300,30 @@
       let chunks = [];
 
       const $ = (id) => document.getElementById(id);
-
-      function pickLangText(obj) {
-        return obj[lang] || obj['ku-badini'] || obj.en || Object.values(obj)[0];
-      }
+      const pick = (obj) => obj[lang] || obj['ku-badini'] || obj.en || Object.values(obj)[0];
+      const saveDone = () => localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
 
       function stopAll() {
         playing = false;
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         $('aiVideo').pause();
-        updateStatus(LANGS[lang].ready);
+        $('statusLine').textContent = LANGS[lang].ready;
       }
 
-      function updateStatus(msg) {
-        $('statusLine').textContent = msg;
+      function renderChips(course) {
+        const L = LANGS[lang];
+        $('sceneChips').innerHTML = course.scenes.map((sc, i) => `
+          <button type="button" class="scene-chip ${i === sceneIdx ? 'active' : ''}" data-i="${i}">${L.scenePrefix} ${i + 1}: ${sc.label}</button>
+        `).join('');
+        $('sceneChips').querySelectorAll('.scene-chip').forEach((b) => {
+          b.addEventListener('click', () => { sceneIdx = Number(b.getAttribute('data-i')); speakScene(course, sceneIdx, playing); });
+        });
       }
 
       function speakScene(course, idx, autoAdvance) {
         const L = LANGS[lang];
         const sc = course.scenes[idx];
-        const text = pickLangText(sc.text);
+        const text = pick(sc.text);
         $('captionBar').textContent = `${L.scenePrefix} ${idx + 1}/${course.scenes.length} • ${sc.label}: ${text}`;
         $('timelineFill').style.width = `${((idx + 1) / course.scenes.length) * 100}%`;
         renderChips(course);
@@ -331,7 +340,9 @@
             speakScene(course, sceneIdx, true);
           } else {
             playing = false;
-            updateStatus('✓');
+            done.add(course.id);
+            saveDone();
+            render();
           }
         };
         window.speechSynthesis.speak(u);
@@ -349,44 +360,24 @@
           ctx.fillStyle = '#050c1a';
           ctx.fillRect(0, 0, w, h);
 
-          // Animated AI timeline nodes
-          const sc = course.scenes[sceneIdx] || course.scenes[0];
           const cx = w * 0.5, cy = h * 0.44;
           for (let i = 0; i < course.scenes.length; i++) {
             const x = (w / (course.scenes.length + 1)) * (i + 1);
             const active = i === sceneIdx;
             ctx.fillStyle = active ? '#38bdf8' : 'rgba(158,180,207,0.35)';
-            ctx.beginPath();
-            ctx.arc(x, cy, active ? 18 + Math.sin(t * 2) * 3 : 11, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(x, cy, active ? 18 + Math.sin(t * 2) * 3 : 11, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#eef5ff';
             ctx.font = '700 12px system-ui, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(`${i + 1}. ${course.scenes[i].label}`, x, cy + 36);
           }
-
           ctx.fillStyle = '#9eb4cf';
           ctx.font = '600 13px system-ui, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(`${LANGS[lang].name} • ${course.track} • ${sc.label}`, cx, 30);
+          ctx.fillText(`${LANGS[lang].name} • ${course.track}`, cx, 30);
           animId = requestAnimationFrame(frame);
         };
         frame();
-      }
-
-      function renderChips(course) {
-        const L = LANGS[lang];
-        $('sceneChips').innerHTML = course.scenes.map((sc, i) => `
-          <button type="button" class="scene-chip ${i === sceneIdx ? 'active' : ''}" data-i="${i}">
-            ${L.scenePrefix} ${i + 1}: ${sc.label}
-          </button>
-        `).join('');
-        $('sceneChips').querySelectorAll('.scene-chip').forEach((b) => {
-          b.addEventListener('click', () => {
-            sceneIdx = Number(b.getAttribute('data-i'));
-            speakScene(course, sceneIdx, playing);
-          });
-        });
       }
 
       function render() {
@@ -406,58 +397,59 @@
         $('hDo').textContent = L.doTitle;
         $('hDont').textContent = L.dontTitle;
 
+        const pct = Math.round((done.size / COURSES.length) * 100);
+        $('progLabel').textContent = `${done.size} / ${COURSES.length} (${pct}%)`;
+        $('progFill').style.width = `${pct}%`;
+
         const q = query.trim().toLowerCase();
-        const filtered = COURSES.filter((c) => pickLangText(c.title).toLowerCase().includes(q) || c.track.toLowerCase().includes(q));
+        const filtered = COURSES.filter((c) => pick(c.title).toLowerCase().includes(q) || c.track.toLowerCase().includes(q));
         const activeCourse = filtered.find((c) => c.id === courseId) || filtered[0] || COURSES[0];
         courseId = activeCourse.id;
         if (sceneIdx >= activeCourse.scenes.length) sceneIdx = 0;
 
+        $('btnDone').textContent = done.has(activeCourse.id) ? L.isDone : L.markDone;
+
         $('courseList').innerHTML = filtered.map((c) => `
           <button type="button" class="course-btn ${c.id === activeCourse.id ? 'active' : ''}" data-id="${c.id}">
-            <strong>${pickLangText(c.title)}</strong>
-            <small>${c.track} • ${c.scenes.length} scenes</small>
+            <strong>${pick(c.title)}</strong>
+            <small>${c.track} ${done.has(c.id) ? '• ✓' : ''}</small>
           </button>
         `).join('');
 
         $('courseList').querySelectorAll('.course-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            stopAll();
-            courseId = btn.getAttribute('data-id');
-            sceneIdx = 0;
-            render();
-          });
+          btn.addEventListener('click', () => { stopAll(); courseId = btn.getAttribute('data-id'); sceneIdx = 0; render(); });
         });
 
-        $('courseTitle').textContent = pickLangText(activeCourse.title);
+        $('courseTitle').textContent = pick(activeCourse.title);
         $('listDo').innerHTML = activeCourse.do.map((x) => `<li>${x}</li>`).join('');
         $('listDont').innerHTML = activeCourse.dont.map((x) => `<li>${x}</li>`).join('');
 
-        const vid = $('aiVideo');
-        const cvs = $('aiCanvas');
+        const vid = $('aiVideo'), cvs = $('aiCanvas');
         if (mp4Mode) {
-          cvs.style.display = 'none';
-          vid.style.display = 'block';
+          cvs.style.display = 'none'; vid.style.display = 'block';
           vid.src = `ai-media/${lang}/${activeCourse.id}.mp4`;
         } else {
-          vid.style.display = 'none';
-          cvs.style.display = 'block';
+          vid.style.display = 'none'; cvs.style.display = 'block';
           startCanvas(activeCourse);
         }
 
         renderChips(activeCourse);
         const sc = activeCourse.scenes[sceneIdx];
-        $('captionBar').textContent = `${L.scenePrefix} ${sceneIdx + 1}/${activeCourse.scenes.length}: ${pickLangText(sc.text)}`;
+        $('captionBar').textContent = `${L.scenePrefix} ${sceneIdx + 1}/${activeCourse.scenes.length}: ${pick(sc.text)}`;
         $('timelineFill').style.width = `${((sceneIdx + 1) / activeCourse.scenes.length) * 100}%`;
-        updateStatus(playing ? L.playing : L.ready);
+        $('statusLine').textContent = playing ? L.playing : L.ready;
       }
 
       $('langSelect').addEventListener('change', (e) => { stopAll(); lang = e.target.value; render(); });
       $('searchInput').addEventListener('input', (e) => { query = e.target.value; render(); });
+      $('btnDone').addEventListener('click', () => {
+        if (done.has(courseId)) done.delete(courseId); else done.add(courseId);
+        saveDone(); render();
+      });
       $('btnPlayAll').addEventListener('click', () => {
         const course = COURSES.find((c) => c.id === courseId) || COURSES[0];
         if (mp4Mode) { $('aiVideo').play().catch(() => {}); return; }
         playing = true;
-        updateStatus(LANGS[lang].playing);
         speakScene(course, sceneIdx, true);
       });
       $('btnStop').addEventListener('click', stopAll);
@@ -476,7 +468,7 @@
         if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
         const stream = $('aiCanvas').captureStream ? $('aiCanvas').captureStream(30) : null;
         if (!stream || typeof MediaRecorder === 'undefined') {
-          updateStatus('WebM recording is not supported on this browser.');
+          $('statusLine').textContent = 'WebM recording is not supported on this browser.';
           return;
         }
         chunks = [];
@@ -486,9 +478,7 @@
           const blob = new Blob(chunks, { type: 'video/webm' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url;
-          a.download = `${courseId}-${lang}.webm`;
-          a.click();
+          a.href = url; a.download = `${courseId}-${lang}.webm`; a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           render();
         };
