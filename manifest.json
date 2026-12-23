@@ -1,27 +1,24 @@
 {
   "name": "OmniIT Atlas — Professor IT Studio",
   "short_name": "OmniIT Atlas",
-  "description": "Real-world IT incident playbooks, CLI labs, quizzes, Skill Tree, and offline AI canvas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
   "lang": "ku-badini",
   "dir": "rtl",
   "background_color": "#040812",
   "theme_color": "#0b1426",
-  "categories": ["education", "productivity", "utilities"],
   "icons": [
     {
-      "src": "./bg-it.jpg",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./bg-it.jpg",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
